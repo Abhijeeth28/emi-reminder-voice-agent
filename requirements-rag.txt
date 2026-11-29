@@ -1,0 +1,3 @@
+# Optional PDF parsing only; use Python 3.10+ (existing .venv-voice uses 3.11).
+# No LangChain, Qdrant or local embedding model is needed for Pinecone retrieval.
+docling>=2.60,<3

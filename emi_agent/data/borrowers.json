@@ -1,0 +1,47 @@
+[
+  {
+    "borrower_id": "B001",
+    "name": "Ananya Rao",
+    "phone_last_four": "4821",
+    "loan_type": "personal loan",
+    "emi_amount": 12500,
+    "due_date": "2026-11-30",
+    "preferred_language": "English"
+  },
+  {
+    "borrower_id": "B002",
+    "name": "Kabir Shah",
+    "phone_last_four": "7364",
+    "loan_type": "two-wheeler loan",
+    "emi_amount": 8000,
+    "due_date": "2026-11-23",
+    "preferred_language": "Hindi"
+  },
+  {
+    "borrower_id": "B003",
+    "name": "Meera Iyer",
+    "phone_last_four": "1957",
+    "loan_type": "education loan",
+    "emi_amount": 6500,
+    "due_date": "2026-12-05",
+    "preferred_language": "English"
+  },
+  {
+    "borrower_id": "B004",
+    "name": "Rohan Sen",
+    "phone_last_four": "6209",
+    "loan_type": "personal loan",
+    "emi_amount": 10000,
+    "due_date": "2026-11-25",
+    "preferred_language": "English"
+  },
+  {
+    "borrower_id": "B005",
+    "name": "Farah Khan",
+    "phone_last_four": "3586",
+    "loan_type": "vehicle loan",
+    "emi_amount": 15000,
+    "due_date": "2026-12-02",
+    "preferred_language": "Hindi"
+  }
+]

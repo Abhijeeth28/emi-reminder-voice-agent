@@ -1,0 +1,18 @@
+[
+  {"id":"emi-definition","question":"What does EMI mean?","source":"emi-payments.md","heading":"What an EMI means"},
+  {"id":"amount-source","question":"Where do you get the EMI amount and due date?","source":"emi-payments.md","heading":"What an EMI means"},
+  {"id":"link-real","question":"Will the payment link send a real SMS?","source":"emi-payments.md","heading":"Payment links in this demo"},
+  {"id":"link-consent","question":"Do I have to accept a mock payment link?","source":"emi-payments.md","heading":"Payment links in this demo"},
+  {"id":"receipt","question":"Can you issue a payment receipt?","source":"emi-payments.md","heading":"Payment already made"},
+  {"id":"settlement","question":"Can you confirm settlement if I already paid?","source":"emi-payments.md","heading":"Payment already made"},
+  {"id":"hardship","question":"What happens when I report financial hardship?","source":"emi-payments.md","heading":"Financial difficulty"},
+  {"id":"waiver","question":"Can the agent promise a waiver or fee reversal?","source":"emi-payments.md","heading":"Financial difficulty"},
+  {"id":"dispute","question":"How do you handle a disputed amount?","source":"emi-payments.md","heading":"Disputes and ownership concerns"},
+  {"id":"ownership","question":"What if the borrower says the loan is not theirs?","source":"emi-payments.md","heading":"Disputes and ownership concerns"},
+  {"id":"promise","question":"How is a promise to pay on a later date recorded?","source":"emi-payments.md","heading":"Choosing a later payment date"},
+  {"id":"extension","question":"Does recording my payment intent change the contractual due date?","source":"emi-payments.md","heading":"Choosing a later payment date"},
+  {"id":"unsupported-rate","question":"What is the exact annual interest rate on a Lumen gold loan?","source":null},
+  {"id":"unsupported-penalty","question":"What late penalty will you charge after seven days?","source":null},
+  {"id":"unsupported-bank","question":"Which bank account number should I transfer money to?","source":null},
+  {"id":"unsupported-weather","question":"What will the weather in Mumbai be tomorrow?","source":null}
+]

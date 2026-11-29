@@ -1,0 +1,5 @@
+# Optional only; terminal and local retrieval work with stdlib Python 3.9+.
+# Install in a Python 3.10+ environment for speech/LiveKit integration.
+livekit-agents[azure,deepgram,silero]~=1.8
+# Required by the SDK's Python console CLI.
+rich>=13
