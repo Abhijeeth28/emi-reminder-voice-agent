@@ -27,6 +27,14 @@ RetrievalStore, LLMClient and Call interfaces. Pinecone's embedding model is
 independent of the answer LLM. See [architecture](flowchart.md) and
 [pipeline details](rag-pipeline.md).
 
+## Update, December 2, 2026
+
+Added since the last update: Hindi and English by turn (Deepgram `multi`, translated replies,
+Azure voice switch), transcript gathering and a local turn detector, repeat handling, random
+fillers, a RAG citation retry, and the S01 to S20 scripted runner (60 of 60 scripted runs pass).
+All are covered by mocked tests only. See [design decisions](design-decisions.md) for reasons and
+what is not yet verified with real audio.
+
 ## Recent setup and startup fixes
 
 IFM is the runtime default as well as the configured LLM. The voice setup script

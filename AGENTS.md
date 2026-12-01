@@ -25,6 +25,7 @@ Project documents are in `docs/` in `docs/`:
 | [RAG pipeline](docs/rag-pipeline.md) | Docling/Pinecone implementation, settings, ingestion and evaluation commands |
 | [Pinecone connectivity](docs/pinecone-connectivity.md) | Real requests, environment restrictions and zero-match troubleshooting |
 | [Retrieval evidence](docs/rag-evaluation-report.md) | Recorded local results and unverified hosted/PDF behavior |
+| [Design decisions](docs/design-decisions.md) | Choices made, reasons, and evidence status. Update when a choice changes |
 | [Voice testing](docs/voice-testing.md) | Setup, SDK checks and remaining real audio acceptance |
 | [Application logs](docs/logging.md) | Severity/component controls, opt-in content, redaction and event meanings |
 

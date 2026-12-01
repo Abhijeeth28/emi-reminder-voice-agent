@@ -378,21 +378,21 @@ label on short or mixed utterances and the spoken digit check are not yet tested
 Observed Dec 1: with 100 ms Deepgram endpointing, one sentence became three final
 transcripts, each handled as its own turn. The first fragment was classified alone, a later
 one was ignored because the call had already closed. Defaults are now `ASR_ENDPOINTING_MS=300`
-and `VOICE_MIN_ENDPOINTING_SECONDS=1.0`. Digits split across transcripts ("four eight" then
+and `VOICE_MIN_ENDPOINTING_SECONDS=0.5`. Digits split across transcripts ("four eight" then
 "two one") are joined before verification. Not yet re-tested with real speech.
 
 End of turn now also uses the LiveKit SDK's local `v1-mini` turn detector, which lists Hindi and
-English (no new package; weights ship with `livekit-local-inference`). Endpointing is 1.0 s minimum
+English (no new package; weights ship with `livekit-local-inference`). Endpointing is 0.5 s minimum
 and 4.0 s maximum, and preemptive generation is off. Set `VOICE_TURN_DETECTOR=vad` to compare with
 the silence timer alone. Only construction was checked, not behavior on real speech.
 
 ### Transcript gathering
 
 Final transcripts are collected, not handled one by one. A turn is processed once the caller has
-been quiet for `VOICE_GATHER_QUIET_SECONDS` (default 2.0 s) after the last transcript or speech,
+been quiet for `VOICE_GATHER_QUIET_SECONDS` (default 0.7 s) after the last transcript or speech,
 or `VOICE_GATHER_MAX_SECONDS` (8.0 s from the first transcript) has passed, whichever is first.
 All transcripts are joined into one text for one classification. A transcript that arrives while
 the reply is being prepared is dropped and never sent to the LLM (`turn.late_transcript_ignored`).
 The SDK's own later turns for already-joined fragments are skipped
-(`turn.fragment_already_handled`). Cost: about 2 s of added delay on every turn. Not yet tested
+(`turn.fragment_already_handled`). Cost: the quiet window is added to every turn. Not yet tested
 with real speech.

@@ -118,8 +118,15 @@ an earlier conversation. Avoid entering real borrower data.
 - Payment claims stay self-reports. Dates require explicit confirmation. Link
   consent follows an offer; mock sends have success, failure, and unknown modes.
   No actual SMS, payment, or lender service is called, and unknown sends are not retried.
-- English only. Other language requests record an escalation and close politely.
-  Preferred language is retained in fixtures; smooth bilingual support is pending.
+- English and Hindi by turn. Deepgram `multi` hears both. A Hindi turn gets a translated reply and
+  a Hindi voice; the next turn follows its own language. With `VOICE_HINDI=false` or a non-Azure
+  TTS, other language requests record an escalation and close politely.
+  Real Hindi audio quality is not yet verified.
+- Final transcripts are gathered (0.7 s quiet, 8 s cap; see the timer table in docs/design-decisions.md) before one classification, so a mixed
+  sentence is not split into several turns. Late transcripts are dropped.
+
+All design choices, with reasons and evidence status, are in
+[docs/design-decisions.md](docs/design-decisions.md).
 
 Code: `config.py` loads settings, `llm.py` calls the selected LLM, `provider.py`
 interprets intent, `engine.py` owns trusted state and mock tools, and `__main__.py`
@@ -179,6 +186,11 @@ source/page metadata without Pinecone writes. See [the observed baseline](docs/r
 for results and the distinction between local, mocked and live evidence.
 
 ## Validation and next phases
+
+`python -m evals.run_scenarios` runs the 20-case matrix (S01 to S20), three runs each, and
+writes a report to `runs/evals/`. The default `scripted` mode uses fixed classifier decisions
+and checks state, disclosure, conduct and outcomes. `--mode llm` uses the configured provider.
+Neither mode tests audio. See [evaluation scenarios](docs/evaluation-scenarios.md).
 
 The suite exercises 14 scripted offline branch scenarios three times each, plus
 backend boundary, provider contract, error, date, and tool tests. These are
