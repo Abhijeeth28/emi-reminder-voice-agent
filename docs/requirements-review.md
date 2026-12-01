@@ -2,8 +2,9 @@
 
 **Status:** this document records the original requirements review and proposed
 decisions. The developer subsequently authorized terminal-based Phase 1 implementation;
-see [phase-1.md](phase-1.md) for implemented scope and validation. Full evaluation
-and voice delivery remain outstanding. The developer also authorized the Docling +
+see [phase-1.md](phase-1.md) for the first phase and [project-status.md](project-status.md)
+for current scope. Voice, Hindi, RAG and the scripted S01 to S20 runner are implemented; adaptive
+evaluation, real-audio results and the demo recording remain outstanding. The developer also authorized the Docling +
 Pinecone knowledge pipeline described in [rag-pipeline.md](rag-pipeline.md).
 
 This is the original assignment interpretation, not the current setup guide.
@@ -11,7 +12,8 @@ See [project status](project-status.md) for implementation and validation.
 Subsequent decisions retain Python, use a local LiveKit microphone/speaker
 console, select IFM for the LLM and Pinecone for hosted retrieval, and adopt
 Docling/heading-aware ingestion. No LangChain framework was introduced. English
-is implemented; smooth English/Hindi handling remains pending. Proposed choices
+and Hindi are handled per turn (Deepgram `multi` ASR, translated replies, Azure voice switch); real-audio
+quality is not yet measured. Proposed choices
 below remain historical context where superseded by those decisions.
 
 The developer subsequently changed the interactive demo to default to local borrower
@@ -145,7 +147,7 @@ The implemented runtime remains Python, with terminal input and a local LiveKit
 microphone/speaker console. IFM K2 Horizon is the default LLM; the current speech
 selection is Deepgram Nova-3 ASR and Azure TTS in `eastus`. Providers are selected
 through `.env` and generic adapters. The installed voice environment uses Python
-3.11 and LiveKit Agents 1.9.0. Browser audio/frontend work remains pending. See
+3.11 and LiveKit Agents 1.9.0. Browser audio/frontend work was not built; the local console is used. See
 [current status](project-status.md), [provider configuration](providers-and-rag.md)
 and [voice setup](voice-testing.md).
 
@@ -165,10 +167,10 @@ detection and live human handoff are stretch goals (p. 4).
 
 [evaluation-scenarios.md](evaluation-scenarios.md) contains 20 draft cases.
 Proposed initial run count: three each (60 conversations); the PDF only requires
-more than one. The full adaptive 20-case suite remains outstanding. Current
-recorded evidence includes 115 passing non-widget test methods (four widget HTTP
-tests are blocked by sandbox socket permissions), 14 fixed-input reminder cases
-repeated three times, and a separate 48-query local retrieval baseline. These do
+more than one. The adaptive 20-case suite remains outstanding; a scripted runner covers all 20
+cases with fixed borrower lines. Current recorded evidence includes 175 passing tests
+(December 2, Python 3.11), 14 fixed-input reminder cases repeated three times, the
+60-run scripted S01 to S20 runner (60 of 60; 48 of 60 with the real classifier), and a separate 48-query local retrieval baseline. These do
 not establish live audio quality or hosted retrieval/answer accuracy; see
 [current status](project-status.md) and [retrieval results](rag-evaluation-report.md).
 

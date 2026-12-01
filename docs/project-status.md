@@ -1,6 +1,6 @@
 # Current implementation and validation status
 
-Updated November 29, 2026. This describes the current workspace;
+Updated December 2, 2026. This describes the current workspace;
 [phase-1.md](phase-1.md) retains historical checkpoints and
 [requirements-review.md](requirements-review.md) retains the assignment requirements.
 
@@ -86,14 +86,16 @@ the earlier 12,000-character limit and live-display truncation.
 
 | Check | Result | Limit |
 |---|---|---|
-| Latest available regression checks | 115 non-widget tests passed on Python 3.9 and 3.11, including refusal/playout and full-file logging | Not live provider, actual PDF or audio validation |
-| Full test discovery in this sandbox | 119 tests collected; four separate widget HTTP tests cannot bind localhost (PermissionError) | Full suite is not reported as passing; widget network behavior needs an unrestricted terminal |
-| Scripted reminder branches | 14 fixed-input cases × 3, included in the suite | Not adaptive/stochastic coverage of the 20 draft scenarios |
+| Latest regression checks | 175 tests passed on Python 3.11 (December 2), including widget HTTP, language, turn-gathering and refusal/playout tests | Mocks and simulated sessions; not live provider, PDF or audio validation. Earlier sandbox runs could not bind localhost for the widget tests |
+| Scripted reminder branches | 14 fixed-input cases × 3, included in the suite | Not adaptive/stochastic coverage |
+| S01 to S20 scripted runner | 20 cases × 3 = 60 runs, 60 passed in `scripted` mode (fixed classifier decisions) | Tests state, disclosure, conduct and outcomes only. no audio, tone rubric or adaptive borrower |
+| S01 to S20 with the real classifier | `--mode llm` (IFM): 48 of 60 runs passed. No disclosure or conduct failures; 12 failed runs are outcome-label or flow problems, analysed in [evaluation-results.md](evaluation-results.md) | Fixed borrower lines, three runs per case, text only. Failures not yet fixed |
 | Local RAG baseline | 16 queries × 3; zero errors; supported recall@4=1.0, MRR@4=1.0 | Tiny lexical corpus, not hosted semantic or answer accuracy |
 | Local retrieval time | Median ~0.121 ms; p90 ~0.133 ms | Not network, generation or audible latency |
 | Markdown preview | 8 chunks from two bundled files; no upload | Not PDF parsing or remote ingestion |
 | Developer's earlier Pinecone request | Successful search with zero matches in the normal terminal | Does not establish current remote contents |
-| Agent's latest real Pinecone request | DNS failure before authentication/HTTP response | Does not establish bad keys, empty index or service outage |
+| Agent's earlier real Pinecone request | DNS failure before authentication/HTTP response | Does not establish bad keys, empty index or service outage |
+| Live call `d073c89b` (December 1) | Search of namespace `lumen-docs-v1`, audience `borrower`, returned 4 passages from `emi-payments.md` (top score about 0.31). The answer step then failed a citation check, which was later fixed with one retry | Shows the namespace holds data. Corpus completeness and ingestion method not verified |
 | Docling install | Package unavailable in this restricted session | Actual conversion, OCR and dependency compatibility unverified |
 | Voice SDK | Earlier construction/startup/plugin checks passed; session/network checks use mocks where stated | No completed real microphone/speaker call |
 | Developer's November 29 voice logs | Deepgram final transcription events, successful IFM completion (~1.285 s), TTS submissions and speaking state | Verification did not pass; no RAG execution or independent audible validation; shutdown errors preceded the fix |
@@ -122,15 +124,16 @@ overwrite the credential file with the example. See [setting names](../.env.exam
 
 1. Install Docling in the supported environment, preview chosen PDFs, inspect
    text/headings/pages and determine OCR needs.
-2. Ingest approved borrower knowledge into the intended namespace and verify
+2. Confirm what is in the `lumen-docs-v1` namespace (it returned passages in a live call) and verify
    readiness/audience metadata from a network-enabled terminal.
 3. Run repeated hosted retrieval and generated-answer evaluation; review factual
    support, unsupported questions, incorrect citations and hostile instructions.
 4. Complete real audio/provider checks, audible latency, true/false interruption,
    failure and reconnection probes. New calls do not restore prior session state.
-5. Finish adaptive borrower simulation, observed-failure report, English/Hindi
-   support and the required 3–5 minute demo recording.
+5. Fix the issues found by the LLM-mode run (see [evaluation-results.md](evaluation-results.md)), adaptive borrower simulation, the observed-failure report,
+   Hindi audio checks and the required 3–5 minute demo recording. (English/Hindi handling and the
+   scripted S01 to S20 runner are implemented.)
 
 Real payments/SMS, settlement verification, scheduled callbacks and live handoffs
-remain mocked or unimplemented. The 20-scenario review is a target matrix, not a
-completed adaptive evaluation suite.
+remain mocked or unimplemented. The 20-scenario matrix has a scripted runner but
+no adaptive evaluation suite yet.

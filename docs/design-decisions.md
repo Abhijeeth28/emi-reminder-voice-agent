@@ -103,7 +103,7 @@ What was found or asked, and what we did. Newest last.
 
 | Decision | Why | Evidence |
 |---|---|---|
-| `python -m evals.run_scenarios` runs S01 to S20, three repeats. `scripted` mode replaces the classifier with fixed decisions. `llm` mode sends the borrower lines to the real provider. | Checks state, disclosure, conduct and outcome records repeatably. | 60 of 60 scripted runs pass. `llm` mode not yet run |
+| `python -m evals.run_scenarios` runs S01 to S20, three repeats. `scripted` mode replaces the classifier with fixed decisions. `llm` mode sends the borrower lines to the real provider. | Checks state, disclosure, conduct and outcome records repeatably. | 60 of 60 scripted runs pass. `llm` mode (IFM): 48 of 60, analysed in [evaluation-results.md](evaluation-results.md) |
 | Crashes and provider errors count as failures. The report states what each mode does not test. | Honest results. | Report header |
 
 ## Not done or not verified

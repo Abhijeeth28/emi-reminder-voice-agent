@@ -87,8 +87,8 @@ The local voice console uses these factories and SDK interruption handling;
 see [voice testing](voice-testing.md) for setup and unverified audio behavior.
 
 Optional installation: `python -m pip install -r requirements-voice.txt` with
-**Python 3.10+**. The existing .venv-voice has Python 3.11 and installed speech
-packages; default python3 may still be 3.9. Earlier SDK/plugin construction
+**Python 3.11**. `.venv-voice` (created by `scripts/setup-voice.sh`) has Python 3.11 and the speech
+packages; the system `python3` may be older and is not supported. Earlier SDK/plugin construction
 checks passed; real hardware and provider audio remain unverified. Lazy imports
 keep speech packages out of terminal execution.
 API references: [Azure](https://docs.livekit.io/reference/python/livekit/plugins/azure/index.html),

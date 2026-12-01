@@ -59,7 +59,7 @@ and namespace** in the Pinecone console as in `.env`.
 This loads configured keys without printing them and makes a real search request:
 
 ```sh
-python3 - <<'PY'
+python - <<'PY'
 import json
 from emi_agent.provider import load_env
 from emi_agent.rag import PineconeStore, RagSettings
@@ -94,7 +94,7 @@ query can use `dataclasses.replace(settings, audience="", min_score=None)`.
 Do not remove the borrower filter as a substitute for correcting corpus tags.
 
 After ingestion, run
-`python3 -m emi_agent.rag_eval --repeats 3 --output runs/rag-pinecone.json`.
+`python -m emi_agent.rag_eval --repeats 3 --output runs/rag-pinecone.json`.
 This benchmark never ingests. Its expected sources refer to the bundled EMI
 corpus; update cases for different PDFs. Add --answers for paid answer/abstention
 runs and manually review factual support.

@@ -1,18 +1,19 @@
 # Draft evaluation scenarios
 
-Full evaluation design: an adaptive scenario runner and provider results are not
-yet available. Phase 1 has a subset of scripted offline regression checks; see
-[phase-1.md](phase-1.md) for their evidence and limits. See
+A scripted runner for all 20 cases exists (`python -m evals.run_scenarios`, see "Scripted
+runner" below). An adaptive simulated-borrower runner and real-audio results are not yet
+available. [phase-1.md](phase-1.md) records the earlier scripted regression checks. See
 [requirements-review.md](requirements-review.md) for requirements and proposed
 outcome conventions. Expected behavior is semantic, not exact agent wording.
 
 Current coverage is recorded in [project status](project-status.md). There are
-14 fixed-input reminder regressions repeated three times, plus separate RAG
-checks: 16 retrieval questions repeated three times against local Markdown.
-The latter do not complete this 20-case borrower matrix. See
+14 fixed-input reminder regressions repeated three times, the 20-case scripted runner
+(60 runs, fixed borrower lines), plus separate RAG checks: 16 retrieval questions
+repeated three times against local Markdown. None of these is an adaptive borrower run. See
 [retrieval evidence](rag-evaluation-report.md) and
 [voice acceptance](voice-testing.md); live PDF/Pinecone relevance, adaptive
-borrower runs and actual audio results are still outstanding.
+borrower runs and actual audio results are still outstanding. Runner results are in
+[evaluation-results.md](evaluation-results.md).
 
 ## Scripted runner
 
@@ -22,7 +23,7 @@ borrower runs and actual audio results are still outstanding.
 state, disclosure, conduct regexes, tool claims and the outcome record, not language
 understanding. `--mode llm` sends the borrower lines to the configured provider.
 Neither mode is an adaptive borrower, an LLM tone judge, or audio evidence.
-S12 fails by design until Hindi conversation is implemented.
+S12 runs with Hindi enabled and checks that the backend continues after a Hindi request; Hindi audio is not tested.
 
 ## Fixtures and record expectations
 
@@ -31,8 +32,8 @@ B001: Ananya Rao, registered-number suffix `4821`, personal-loan EMI ₹12,500 d
 2026-11-30, not overdue, prefers English. B002: Kabir Shah, suffix `7364`, EMI ₹8,000
 due 2026-11-23, five days overdue, prefers Hindi. These two fixtures are part of
 the five-record dataset in [borrowers.json](../emi_agent/data/borrowers.json).
-Hindi preference in a fixture does not establish implemented Hindi conversation
-support.
+Hindi preference in a fixture is data only. Hindi conversation is implemented per turn
+(see [design decisions](design-decisions.md)); its audio quality is not yet measured.
 
 Every scenario expects seven fields: `borrower_id`, `verified`, `outcome`,
 `promise_to_pay_date`, `payment_link_sent`, `escalate_to_human`, `notes`.
@@ -81,8 +82,8 @@ payment-refusal acknowledgement, optional human follow-up, no inferred date or
 link consent, and an open session after repeated refusal. A declined link keeps
 its original promise outcome. Explicit stop, hardship and disputes retain priority.
 Separate speech-handle checks await closing playout and distinguish completion,
-interruption and failure. These are added regressions, not a completed adaptive
-run of the 20-scenario matrix or proof of live audio quality.
+interruption and failure. These are added regressions, not an adaptive run
+of the 20-scenario matrix or proof of live audio quality.
 
 Proposed baseline: three runs per case, 60 conversations. Simulated borrowers
 respond to the agent rather than replaying a fixed transcript. Keep expected

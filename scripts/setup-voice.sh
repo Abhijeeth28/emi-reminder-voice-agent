@@ -10,7 +10,7 @@ for option in "$@"; do
     --check-python) check_only=true ;;
     --help)
       echo "Usage: bash scripts/setup-voice.sh [--install-python] [--check-python]"
-      echo "--install-python installs Homebrew python@3.11 only if no supported Python is found."
+      echo "--install-python installs Homebrew python@3.11 only if Python 3.11 is not found."
       echo "--check-python reports the interpreter without creating a venv or installing packages."
       exit 0 ;;
     *) echo "Unknown option: $option" >&2; exit 2 ;;
@@ -19,11 +19,11 @@ done
 
 supported_python() {
   command -v "$1" >/dev/null 2>&1 &&
-    "$1" -c 'import sys; raise SystemExit(not ((3, 10) <= sys.version_info[:2] < (3, 16)))' >/dev/null 2>&1
+    "$1" -c 'import sys; raise SystemExit(not (sys.version_info[:2] == (3, 11)))' >/dev/null 2>&1
 }
 
 voice_python=""
-versions=(3.11 3.12 3.13 3.14 3.15 3.10)
+versions=(3.11)
 find_python() {
   local prefix version candidate
   # Homebrew versioned formulas may not be linked onto PATH.
@@ -45,7 +45,7 @@ find_python() {
 
 if [[ -n "${VOICE_PYTHON:-}" ]]; then
   if ! supported_python "$VOICE_PYTHON"; then
-    echo "VOICE_PYTHON must name a working Python 3.10–3.15 executable." >&2
+    echo "VOICE_PYTHON must name a working Python 3.11 executable." >&2
     exit 2
   fi
   voice_python="$VOICE_PYTHON"

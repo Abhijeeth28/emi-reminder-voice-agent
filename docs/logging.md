@@ -60,7 +60,7 @@ Read the file in another terminal, outside the live microphone display:
 ```sh
 tail -f runs/voice-debug.jsonl
 # Or pretty-print complete records after the call:
-python3 -m json.tool --json-lines runs/voice-debug.jsonl
+python -m json.tool --json-lines runs/voice-debug.jsonl
 ```
 
 Files use mode `0600` and rotate at approximately 5 MiB, retaining three backups
@@ -87,7 +87,7 @@ The same settings work for terminal calls, `--mode documents`, ingestion and
 
 ```sh
 AGENT_LOG_LEVEL=debug AGENT_LOG_CONTENT=true \
-python3 -m emi_agent --offline --borrower B001
+python -m emi_agent --offline --borrower B001
 ```
 
 ## What is observable
@@ -99,7 +99,7 @@ python3 -m emi_agent --offline --borrower B001
 | RAG | Search/backend, namespace/audience, match count, provider operations, answer/abstention and timings | Query, returned source locations/scores/passages, validated answer/citations |
 | Call | Call/turn IDs, verification success/failure, routing, applied decision, stage/outcome, mock-send status | Completed terminal/voice input |
 | TTS | Accepted submission, reason and character count | Exact string passed to `session.say` |
-| Voice | Configured providers and pending-turn cancellation request | Agent state transitions |
+| Voice | Configured providers, shutdown cancellation, voice switches, gathered turns, late and already-handled transcripts | Agent state transitions |
 
 Startup metadata also includes `borrower_mode`, `borrower_id` and `borrower_dataset`.
 In default lookup mode the startup borrower ID is null; `borrower.lookup_matched`

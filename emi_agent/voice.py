@@ -117,7 +117,7 @@ def startup_error(error, phase):
 
 def readiness(*, network=False):
     """No inference or audio capture. Network checks resolve DNS only."""
-    checks = [{"check": "Python 3.10+", "ok": sys.version_info >= (3, 10)}]
+    checks = [{"check": "Python 3.11", "ok": sys.version_info[:2] == (3, 11)}]
     try:
         llm = LLMSettings.from_env()
         LLMClient(llm)
@@ -453,8 +453,8 @@ def main():
         print(json.dumps({"checks": checks, "microphone_tested": False,
                           "provider_authentication_tested": False}, indent=2))
         return 0 if all(item["ok"] for item in checks) else 2
-    if sys.version_info < (3, 10):
-        print("Voice requires Python 3.10+. Create a voice venv and install requirements-voice.txt.", file=sys.stderr)
+    if sys.version_info[:2] != (3, 11):
+        print("Voice requires Python 3.11. Create a voice venv and install requirements-voice.txt.", file=sys.stderr)
         return 2
     try:
         from livekit import agents

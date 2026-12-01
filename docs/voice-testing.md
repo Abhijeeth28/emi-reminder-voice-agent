@@ -27,9 +27,12 @@ retrieval/answers and every TTS submission. Set `AGENT_LOG_LEVEL=debug` and
 [logging configuration and event meanings](logging.md). The logging extension
 passes 74 test methods, including 13 logging checks, on Python 3.9 and 3.11.
 
+> Test counts below (61, 74, 82, 98, 115) were recorded at earlier checkpoints on Python 3.9 and 3.11.
+> The current suite is 175 tests on Python 3.11, and Python 3.9 is no longer supported.
+
 ## Setup on your Mac
 
-Use Python 3.10–3.15 (3.11 recommended). The setup script detects Homebrew Python
+Use Python 3.11 (the project standard). The setup script detects Homebrew Python
 even when its versioned executable is not on PATH. With --install-python it runs
 `brew install python@3.11` if no supported interpreter is installed, then creates
 the isolated voice environment. Without this flag it prints the recovery command.
@@ -75,8 +78,8 @@ store only a four-digit suffix, not a full registered phone number.
 | B005 | Farah Khan | `3586` | Hindi |
 
 This is an operator-only demo reference, not information the agent supplies to a
-borrower. Current spoken conversation support remains English even when a fixture
-prefers Hindi. For B001, say **"four eight two one"** clearly as separate digits.
+borrower. Spoken conversation supports English and Hindi per turn (see "Hindi and
+per-turn language" below); a fixture's preferred language is data only. For B001, say **"four eight two one"** clearly as separate digits.
 Do not provide your actual phone number. Grouped numbers such as "forty-eight
 twenty-one" are intentionally not guessed into a verification answer.
 
@@ -164,9 +167,11 @@ mock actions. Only an unambiguous sequence of four spoken digits is normalized;
 phrases like “forty eight twenty one” require clarification instead of guessed
 identity. A four-digit code mixed with family/stop intent is not used to verify.
 
-Silero VAD controls endpointing and SDK interruption detection. Speech onset
-invalidates pending LLM decisions and knowledge answers; cancellation never
-commits a stale mock send or speaks a stale lookup result.
+Silero VAD and the LiveKit turn detector control endpointing and SDK interruption detection.
+Final transcripts are gathered into one turn (see "Transcript gathering" below). Transcripts that
+arrive while a reply is being prepared are dropped, so an explicit "stop" said in that window is not
+acted on until the next turn; this is a known limitation. Session shutdown still cancels pending work,
+and a cancelled turn never commits a stale mock send or speaks a stale lookup result.
 Blocking LLM requests run in a thread that can finish after cancellation, but
 only the event-loop controller mutates call state. The HTTP request itself can
 still consume tokens until its timeout. Completed/confirmed actions remain facts
@@ -175,7 +180,7 @@ if their spoken acknowledgement is subsequently interrupted.
 A neutral wait phrase is queued when turn processing takes over 1.5 seconds,
 including knowledge lookup/generation.
 After inactivity the agent checks in once and then closes on continued silence;
-it does not time out while the user is speaking or classification is pending.
+it does not time out while the user is speaking or a turn is being processed.
 False interruption handling and actual sensitivity still need real audio tuning.
 
 Session shutdown saves one outcome JSON, closes components and cancels watchdog
@@ -342,11 +347,11 @@ hardware.
 
 A final transcript made only of fillers ("mm", "mhmm", "hmm", "uh huh", "um",
 "ah", "oh", up to three words) is ignored: no LLM call, no state change, and a
-pending turn keeps running. Logged as `turn.backchannel_ignored`. "Yes", "no",
+turn being gathered or processed is unaffected. Logged as `turn.backchannel_ignored`. "Yes", "no",
 "okay", "sure" and "right" are real answers and are never filtered. Add phrases
 with `VOICE_BACKCHANNEL_WORDS="i see,got it"` (lowercase, whole utterance).
-Pending turns are now cancelled when a non-filler transcript arrives, not at
-speech onset.
+A non-filler transcript is gathered with the rest of the turn (see "Transcript gathering");
+it no longer cancels a turn that is already being processed, and a late one is dropped.
 
 Limit: the SDK still stops the agent's speech on voice activity (VAD), so a
 spoken "mhmm" can still cut off the reply; the agent then waits for the next

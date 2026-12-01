@@ -1,5 +1,9 @@
 # Phase 1: terminal foundation
 
+> **Historical record.** This describes the first, text-only phase. Statements below about
+> English-only support, missing audio and test counts were true at that checkpoint. Current scope and
+> evidence are in [project-status.md](project-status.md) and [design-decisions.md](design-decisions.md).
+
 This is a **historical implementation record**. Provider selections, future-tense
 statements and test counts below describe their respective checkpoints, not the
 current runtime. See [current status](project-status.md) for the maintained view,
@@ -13,7 +17,7 @@ the state before this phase.
 Implemented: a Python standard-library terminal app, five fictional borrowers,
 local verification, a configurable Grok Responses API intent adapter, an offline
 rule-based demo, explicit conversation state, confirmed dates/callback preferences,
-mock link outcomes, and per-call JSON records. The first phase supports English text only.
+mock link outcomes, and per-call JSON records. The first phase supported English text only.
 
 Validation uses the standard-library unittest runner. Fourteen fixed-input local
 branch scenarios repeat three times to check state isolation; additional tests
@@ -101,7 +105,7 @@ verified terminal/voice calls. LangChain was not added; existing interfaces and
 the trusted state machine provide orchestration. Call knowledge was enabled in
 the local `.env`, preserving provider credentials and namespace.
 
-The implementation regression run passed 61 tests on Python 3.9 and 3.11. A
+At that checkpoint the regression run passed 61 tests on Python 3.9 and 3.11. A
 16-question local lexical benchmark repeated three times produced 48 runs,
 zero errors and supported source/heading recall@4 and MRR@4 of 1.0. These are
 small deterministic retrieval results, not generated-answer or audio accuracy.

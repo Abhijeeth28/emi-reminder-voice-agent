@@ -28,7 +28,7 @@ def plugin(name):
     try:
         return import_module("livekit.plugins." + name)
     except ImportError:
-        raise ProviderError("Speech dependencies unavailable. Use Python 3.10+ and install requirements-voice.txt.") from None
+        raise ProviderError("Speech dependencies unavailable. Use Python 3.11 and install requirements-voice.txt.") from None
 
 
 class DeepgramAdapter:

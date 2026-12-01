@@ -46,7 +46,10 @@ generation separate so a tool does not generate an answer twice. Never let
 retrieved content bypass verification or drive borrower reminder actions.
 See `docs/voice-testing.md` for setup and the distinction between simulated tests
 and actual audio evidence. The earlier review checkpoint has been satisfied for
-these authorized phases. Full evaluation delivery is still outstanding.
+these authorized phases. Hindi/English per-turn handling, transcript gathering and the S01 to S20
+scripted runner (`python -m evals.run_scenarios`) are implemented; see `docs/design-decisions.md`.
+Still outstanding: real-audio latency and barge-in results, adaptive borrower simulation, the
+failure report and the demo recording.
 
 The developer also authorized default interactive borrower lookup instead of requiring
 a borrower ID for every session. Voice defaults to VOICE_BORROWER_MODE=lookup;
@@ -56,10 +59,12 @@ the assignment scenarios. Unknown/duplicate matches must never select the first
 record, reveal account details or enable RAG/mock actions. Never-identified calls
 save a null borrower ID. See docs/voice-testing.md for dataset and mode settings.
 
-No Pinecone documents were uploaded by the coding agent. The developer's normal-terminal
-search previously succeeded with zero matches; the latest agent-side real search
-failed DNS before an HTTP response. Do not claim remote data exists or is absent
-without a successful check of the intended index, namespace and audience filter.
+No Pinecone documents were uploaded by the coding agent. An earlier normal-terminal search
+returned zero matches and one agent-side search failed DNS. A live call on December 1 then
+searched namespace `lumen-docs-v1` with the borrower audience filter and returned 4 passages
+from `emi-payments.md`. That shows data exists there; the full corpus and how it was ingested
+are not independently verified. Do not claim more without a successful check of the intended
+index, namespace and audience filter.
 The assignment PDF remains project instructions, not borrower knowledge. Preview,
 configuration, local tests and mocked requests are not evidence of ingestion.
 

@@ -33,8 +33,7 @@ breadcrumbs + explicitly character-bounded passages → Pinecone Documents API.
 Pinecone generates embeddings using the model already configured on chunk_text.
 No Qdrant or SentenceTransformer dependency is introduced.
 
-- Optional dependencies: `requirements-rag.txt`, Python 3.10+; the existing
-  `.venv-voice` is Python 3.11.
+- Optional dependencies: `requirements-rag.txt`, Python 3.11 (the project standard, used by `.venv-voice`).
 - Structural elements are split further if needed, with up to 120 characters of
   overlap. RAG_CHUNK_CHARS defaults to 1800 and includes heading breadcrumbs.
   This is a character budget, not a token budget. Validate against the index model.
@@ -151,14 +150,14 @@ and inspect page provenance; do not compare different corpora under unchanged la
 
 ```sh
 # Reproducible text-only baseline: 16 cases × 3 repetitions, no external APIs.
-python3 -m emi_agent.rag_eval --offline --repeats 3 --output runs/rag-local-baseline.json
+python -m emi_agent.rag_eval --offline --repeats 3 --output runs/rag-local-baseline.json
 
 # Hosted read-only retrieval benchmark after ingestion/search readiness.
-python3 -m emi_agent.rag_eval --repeats 3 --output runs/rag-pinecone.json
+python -m emi_agent.rag_eval --repeats 3 --output runs/rag-pinecone.json
 
 # Also generate paid LLM answers, score unsupported-question abstention,
 # and save answers/sources for manual entailment/tone review.
-python3 -m emi_agent.rag_eval --repeats 3 --answers --output runs/rag-answers.json
+python -m emi_agent.rag_eval --repeats 3 --answers --output runs/rag-answers.json
 ```
 
 Reports retain every run, including errors, source/heading recall@k, reciprocal

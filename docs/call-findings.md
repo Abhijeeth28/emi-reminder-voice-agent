@@ -1,3 +1,7 @@
+> **Historical report** of live calls up to November 29. Later fixes and calls are summarized in
+> [project-status.md](project-status.md) and [design-decisions.md](design-decisions.md). Statements
+> such as "not re-run in a live call" describe that date.
+
 ## Findings from these calls
 
 Source: `runs/voice-debug.jsonl` calls `94cf4448`, `33f540f8` and `a45b8b1c`. Fixes below

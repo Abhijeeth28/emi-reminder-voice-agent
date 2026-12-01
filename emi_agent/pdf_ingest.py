@@ -53,7 +53,7 @@ def read_pdf(path, source, settings):
         from docling.datamodel.pipeline_options import PdfPipelineOptions
         from docling_core.transforms.chunker import HierarchicalChunker
     except ImportError:
-        raise ConfigError("PDF ingestion needs Python 3.10+ and requirements-rag.txt; install it in your virtual environment.") from None
+        raise ConfigError("PDF ingestion needs Python 3.11 and requirements-rag.txt; install it in your virtual environment.") from None
     try:
         options = PdfPipelineOptions(do_ocr=settings.pdf_ocr)
         converter = DocumentConverter(allowed_formats=[InputFormat.PDF],

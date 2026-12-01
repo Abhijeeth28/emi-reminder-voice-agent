@@ -4,7 +4,7 @@ This is a limited RAG baseline, not the assignment's final conversational eval.
 
 ## Observed local results
 
-Command: `python3 -m emi_agent.rag_eval --offline --repeats 3 --output runs/rag-local-baseline.json`.
+Command: `python -m emi_agent.rag_eval --offline --repeats 3 --output runs/rag-local-baseline.json`.
 Corpus: fictional demo Markdown in `knowledge/`, including `emi-payments.md`.
 Backend: local lexical BM25; top_k=4. No remote requests or generated answers.
 
@@ -31,6 +31,7 @@ metadata, long-element bounds, source versions/IDs, Pinecone request/filter/scor
 contracts, citation and answer-length rejection, verification gating, trusted
 state preservation, lookup failure and cancellation during a pending voice lookup.
 Framework sessions and network responses are mocked; this is not real audio.
+(Historical counts: the current suite is 175 tests on Python 3.11; Python 3.9 is no longer supported.)
 The knowledge-integration checkpoint passed 61 methods on both Python 3.9
 and Python 3.11. The later logging extension brings the suite to 74 methods,
 including 13 logging checks; see [current status](project-status.md). These are

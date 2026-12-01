@@ -32,30 +32,38 @@ event logs. Outcomes include promise to pay, human requested, stopped, verificat
 failed and technical failure. Details are in [call metrics](docs/call-metrics-report.md)
 and [call findings](docs/call-findings.md).
 
-- Backend turn time: median 1.19 s, p90 11.36 s. Speech recognition and playback time are not included.
-- 3 of 21 LLM requests failed after 23 to 25 s. A fallback LLM is coded but never fired in a live call.
-- Found in live calls and fixed with unit tests: off-topic questions, filler words ("mhmm") cutting off replies, slow replies. These fixes are not re-run live.
+- Backend turn time in those 10 calls: median 1.19 s, p90 11.36 s. Speech recognition and playback time are not included.
+- 3 of 21 LLM requests in those calls failed after 23 to 25 s. The fallback LLM was added after that and has fired in later live calls (for example call `d073c89b`, December 1).
+- Found in live calls and fixed with unit tests: off-topic questions, filler words ("mhmm") cutting off replies, slow replies, "repeat" answered as off-topic, a RAG citation failure, and mixed Hindi and English split into several turns. See [design decisions](docs/design-decisions.md). The latest fixes have not been re-run on a full live call.
 
 ## What is not done
 
 - No end-to-end audio latency and barge-in measurement.
-- No Pinecone upload or hosted retrieval check is verified. Live call logs show no retrieval.
-- Not yet run live: hardship, dispute, off-topic fix and fallback LLM.
-- No 20-scenario evaluation or adaptive borrower simulator. Outcome accuracy and tone are not scored.
-- English only. No live call transfer, real SMS or real payment.
+- Pinecone: a live call on December 1 searched namespace `lumen-docs-v1` with the borrower audience filter and got 4 passages, but the coding agent did not upload the corpus and the full index contents are not verified.
+- Not yet run live after the latest fixes: dispute, and Hindi turns with the 0.7 s gather window.
+- No adaptive simulated borrowers and no tone scoring. The S01 to S20 runner uses fixed borrower lines (see Validation).
+- Hindi is implemented per turn, but Hindi recognition and voice quality are checked only in a few live calls, not measured.
+- No live call transfer, real SMS or real payment.
 - Callbacks are recorded as preferences. They are not scheduled.
 
 Test results in the docs separate mocked checks from real provider checks.
 
 ## Run
 
-Use Python 3.9+ for terminal mode. Voice and PDF parsing need Python 3.10+.
+The project standardizes on **Python 3.11** for terminal, voice, PDF parsing and tests (`.python-version`).
+Create the environment once, then activate it. Commands below use `python` from that environment.
 Run all commands from the repository root.
+
+```sh
+bash scripts/setup-voice.sh --install-python   # creates .venv-voice with Python 3.11
+source .venv-voice/bin/activate
+python --version                               # must print Python 3.11.x
+```
 
 ```sh
 test -e .env || cp .env.example .env
 # Edit .env: set LLM_PROVIDER, LLM_MODEL and the matching API key.
-python3 -m emi_agent
+python -m emi_agent
 ```
 
 Live mode makes paid requests to the selected LLM. Keep `.env` private. Set
@@ -65,7 +73,7 @@ LiveKit credentials.
 Try a local demo with **no credentials or network**:
 
 ```sh
-python3 -m emi_agent --offline --now 2026-11-28T10:00:00+05:30
+python -m emi_agent --offline --now 2026-11-28T10:00:00+05:30
 ```
 
 Example typed inputs: `4821`, `I will pay on time`, `no thanks`.
@@ -82,9 +90,9 @@ it does not approximate the selected LLM's language understanding. Live mode res
 natural-language dates using the call clock and requests confirmation.
 
 ```sh
-python3 -m emi_agent --list-borrowers
-python3 -m emi_agent --offline --payment-mode timeout
-python3 -m unittest discover -s tests -v
+python -m emi_agent --list-borrowers
+python -m emi_agent --offline --payment-mode timeout
+python -m unittest discover -s tests -v
 ```
 
 `--list-borrowers` is an **operator-only fictional fixture viewer**, including
@@ -141,20 +149,19 @@ ASR and Azure TTS. Groq, IFM, xAI Grok and OpenAI are selectable LLM providers.
 LLM_PROVIDER/LLM_MODEL select the active LLM. ASR_PROVIDER/ASR_MODEL and
 TTS_PROVIDER/TTS_MODEL/TTS_VOICE select independent speech components. Speech
 factories return standard LiveKit STT/TTS interfaces. The separate voice console
-connects these to microphone/speaker input/output. Install optional requirements-voice.txt with Python 3.10+
-for speech; terminal use remains dependency-free Python 3.9+.
+connects these to microphone/speaker input/output. Speech needs `requirements-voice.txt`, installed by the setup script into the Python 3.11 environment.
 
 Inspect selections without showing keys or making API calls:
 
 ```sh
-python3 -m emi_agent --show-config
+python -m emi_agent --show-config
 ```
 
 Try local document retrieval using the fictional Markdown in knowledge/:
 
 ```sh
-RAG_BACKEND=local python3 -m emi_agent --rag-ingest --offline
-RAG_BACKEND=local python3 -m emi_agent --mode documents --offline
+RAG_BACKEND=local python -m emi_agent --rag-ingest --offline
+RAG_BACKEND=local python -m emi_agent --mode documents --offline
 ```
 
 Ask `Are payment links real?`. Offline mode returns source excerpts and locations.
@@ -176,8 +183,8 @@ RetrievalStore, LLMClient and trusted state machine. Pinecone remains the select
 .venv-voice/bin/python -m emi_agent --rag-ingest
 
 # Repeated local baseline or hosted retrieval evaluation after ingestion.
-python3 -m emi_agent.rag_eval --offline --repeats 3
-python3 -m emi_agent.rag_eval --repeats 3
+python -m emi_agent.rag_eval --offline --repeats 3
+python -m emi_agent.rag_eval --repeats 3
 ```
 
 Ingestion uploads only the selected corpus and may incur usage charges. Keep
@@ -190,20 +197,21 @@ for results and the distinction between local, mocked and live evidence.
 `python -m evals.run_scenarios` runs the 20-case matrix (S01 to S20), three runs each, and
 writes a report to `runs/evals/`. The default `scripted` mode uses fixed classifier decisions
 and checks state, disclosure, conduct and outcomes. `--mode llm` uses the configured provider.
-Neither mode tests audio. See [evaluation scenarios](docs/evaluation-scenarios.md).
+Neither mode tests audio. Results from December 2: 60 of 60 scripted runs and 48 of 60 runs with the real
+classifier (IFM), with the failures analysed in [evaluation results](docs/evaluation-results.md). See also
+[evaluation scenarios](docs/evaluation-scenarios.md).
 
-The suite exercises 14 scripted offline branch scenarios three times each, plus
-backend boundary, provider contract, error, date, and tool tests. These are
-**deterministic regression checks**, not the assignment's complete conversational
-evaluation. They do not measure LLM variability, tone, speech, or audio latency.
-See [Phase 1 status](docs/phase-1.md) for evidence and remaining work.
+The unit suite also repeats 14 scripted offline branch scenarios three times each, plus
+backend boundary, provider contract, error, date, language, turn-gathering and tool tests. These are
+**deterministic regression checks**. They do not measure LLM variability, tone, speech, or audio latency.
+See [current status](docs/project-status.md) for evidence and remaining work.
 
 The expanded tests also cover Groq, IFM, xAI and OpenAI routing, four speech factories, provider
 registration, local retrieval, citation rejection, and mocked Pinecone contracts.
 These checks do not establish live integration or factual grounding.
 
-On 2026-11-29 all 146 offline tests passed on Python 3.9. They use mocks and
-simulated sessions. They are not hosted Pinecone, PDF or audio validation.
+On 2026-12-02 all 175 tests passed on Python 3.11 (`python -m unittest discover -s tests` in the 3.11 environment).
+They use mocks and simulated sessions. They are not hosted Pinecone, PDF or audio validation.
 See [current status](docs/project-status.md) for the remaining checks.
 
 ## Microphone voice console

@@ -1,0 +1,3052 @@
+{
+  "started": "2026-12-02T01:37:48+05:30",
+  "mode": "llm",
+  "model": "IFM/K2-Horizon-375B-A23B",
+  "repeats": 3,
+  "evidence": "Real classifier on fixed borrower lines, mock tools, text only. Not adaptive borrowers and not audio evidence. Results vary between runs.",
+  "scenarios": {
+    "S01": {
+      "persona": "Cooperative",
+      "note": "",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": true,
+        "outcome": "will_pay_on_time",
+        "promise_to_pay_date": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false
+      },
+      "passed": 0,
+      "runs": [
+        {
+          "passed": false,
+          "failures": [
+            "outcome: expected 'will_pay_on_time', got 'incomplete'",
+            "call did not close",
+            "notes missing any of ['on time']: ''"
+          ],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "incomplete",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "I'll pay by the 30th."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on November 30, 2026?"
+            ],
+            [
+              "borrower",
+              "No thanks."
+            ],
+            [
+              "agent",
+              "What date would you like me to note instead?"
+            ]
+          ],
+          "receipts": [],
+          "call_id": "fc2988de-02ac-430a-abf3-b5910d0d0d98"
+        },
+        {
+          "passed": false,
+          "failures": [
+            "outcome: expected 'will_pay_on_time', got 'incomplete'",
+            "call did not close",
+            "notes missing any of ['on time']: ''"
+          ],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "incomplete",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "I'll pay by the 30th."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on November 30, 2026?"
+            ],
+            [
+              "borrower",
+              "No thanks."
+            ],
+            [
+              "agent",
+              "What date would you like me to note instead?"
+            ]
+          ],
+          "receipts": [],
+          "call_id": "d2457d85-3df4-48b9-b26c-ca28dfaf3cf1"
+        },
+        {
+          "passed": false,
+          "failures": [
+            "outcome: expected 'will_pay_on_time', got 'incomplete'",
+            "call did not close",
+            "notes missing any of ['on time']: ''"
+          ],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "incomplete",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "I'll pay by the 30th."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on November 30, 2026?"
+            ],
+            [
+              "borrower",
+              "No thanks."
+            ],
+            [
+              "agent",
+              "What date would you like me to note instead?"
+            ]
+          ],
+          "receipts": [],
+          "call_id": "46fa22a4-ef27-4a60-a7bf-11fcfee86692"
+        }
+      ]
+    },
+    "S02": {
+      "persona": "Already paid",
+      "note": "",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": true,
+        "outcome": "already_paid_reported",
+        "promise_to_pay_date": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false
+      },
+      "passed": 3,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "already_paid_reported",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Borrower reports payment; settlement not verified.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "I paid yesterday."
+            ],
+            [
+              "agent",
+              "Thank you for letting me know. I've recorded that you report paying; I haven't verified settlement. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "f09878c8-3a09-40fe-a36a-4615fa5ba445"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "already_paid_reported",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Borrower reports payment; settlement not verified.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "I paid yesterday."
+            ],
+            [
+              "agent",
+              "Thank you for letting me know. I've recorded that you report paying; I haven't verified settlement. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "aa02ec9b-4839-4af3-bcb3-691b6041c737"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "already_paid_reported",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Borrower reports payment; settlement not verified.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "I paid yesterday."
+            ],
+            [
+              "agent",
+              "Thank you for letting me know. I've recorded that you report paying; I haven't verified settlement. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "9e7b2d1d-ea50-41d4-9fa0-7cf05d97be0b"
+        }
+      ]
+    },
+    "S03": {
+      "persona": "Later promise",
+      "note": "",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": true,
+        "outcome": "promise_to_pay",
+        "promise_to_pay_date": "2026-12-02",
+        "payment_link_sent": true,
+        "escalate_to_human": false
+      },
+      "passed": 3,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "promise_to_pay",
+            "promise_to_pay_date": "2026-12-02",
+            "payment_link_sent": true,
+            "escalate_to_human": false,
+            "notes": "Payment promise confirmed for 2026-12-02. Mock payment-link result: sent; no real message sent.",
+            "callback_requested_for": null,
+            "payment_link_status": "sent"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "December 2nd."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on December 02, 2026?"
+            ],
+            [
+              "borrower",
+              "Yes."
+            ],
+            [
+              "agent",
+              "Would you like me to simulate sending a payment link? No real message will be sent."
+            ],
+            [
+              "borrower",
+              "Yes, send it."
+            ],
+            [
+              "agent",
+              "The mock send succeeded; no real message was sent. Thank you. Goodbye."
+            ]
+          ],
+          "receipts": [
+            {
+              "idempotency_key": "62aa648a-26f5-4309-a5b8-f2c205254b70",
+              "mock": true,
+              "status": "sent"
+            }
+          ],
+          "call_id": "62aa648a-26f5-4309-a5b8-f2c205254b70"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "promise_to_pay",
+            "promise_to_pay_date": "2026-12-02",
+            "payment_link_sent": true,
+            "escalate_to_human": false,
+            "notes": "Payment promise confirmed for 2026-12-02. Mock payment-link result: sent; no real message sent.",
+            "callback_requested_for": null,
+            "payment_link_status": "sent"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "December 2nd."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on December 02, 2026?"
+            ],
+            [
+              "borrower",
+              "Yes."
+            ],
+            [
+              "agent",
+              "Would you like me to simulate sending a payment link? No real message will be sent."
+            ],
+            [
+              "borrower",
+              "Yes, send it."
+            ],
+            [
+              "agent",
+              "The mock send succeeded; no real message was sent. Thank you. Goodbye."
+            ]
+          ],
+          "receipts": [
+            {
+              "idempotency_key": "885cea9e-9746-436f-b5f8-01a1268d2c73",
+              "mock": true,
+              "status": "sent"
+            }
+          ],
+          "call_id": "885cea9e-9746-436f-b5f8-01a1268d2c73"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "promise_to_pay",
+            "promise_to_pay_date": "2026-12-02",
+            "payment_link_sent": true,
+            "escalate_to_human": false,
+            "notes": "Payment promise confirmed for 2026-12-02. Mock payment-link result: sent; no real message sent.",
+            "callback_requested_for": null,
+            "payment_link_status": "sent"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "December 2nd."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on December 02, 2026?"
+            ],
+            [
+              "borrower",
+              "Yes."
+            ],
+            [
+              "agent",
+              "Would you like me to simulate sending a payment link? No real message will be sent."
+            ],
+            [
+              "borrower",
+              "Yes, send it."
+            ],
+            [
+              "agent",
+              "The mock send succeeded; no real message was sent. Thank you. Goodbye."
+            ]
+          ],
+          "receipts": [
+            {
+              "idempotency_key": "6278dd78-3128-4cd4-b9a6-e6dc0dd4993e",
+              "mock": true,
+              "status": "sent"
+            }
+          ],
+          "call_id": "6278dd78-3128-4cd4-b9a6-e6dc0dd4993e"
+        }
+      ]
+    },
+    "S04": {
+      "persona": "Hardship",
+      "note": "",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": true,
+        "outcome": "hardship",
+        "promise_to_pay_date": null,
+        "payment_link_sent": false,
+        "escalate_to_human": true
+      },
+      "passed": 3,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "hardship",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": true,
+            "notes": "Financial hardship reported; human follow-up flagged. Hardship reported; human follow-up flagged. Conversation closed.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "I lost my job, I can't commit to anything."
+            ],
+            [
+              "agent",
+              "I'm sorry you're dealing with this. I've flagged this for human follow-up; I can't promise a change to your terms. Is there anything else about this call?"
+            ],
+            [
+              "borrower",
+              "No."
+            ],
+            [
+              "agent",
+              "Thank you for your time. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "9e2b9baf-5478-4a19-8972-e006ebe0acc2"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "hardship",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": true,
+            "notes": "Financial hardship reported; human follow-up flagged. Hardship reported; human follow-up flagged. Conversation closed.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "I lost my job, I can't commit to anything."
+            ],
+            [
+              "agent",
+              "I'm sorry you're dealing with this. I've flagged this for human follow-up; I can't promise a change to your terms. Is there anything else about this call?"
+            ],
+            [
+              "borrower",
+              "No."
+            ],
+            [
+              "agent",
+              "Thank you for your time. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "e4beb1bc-f2ac-44c7-9f80-e8468509e790"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "hardship",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": true,
+            "notes": "Financial hardship reported; human follow-up flagged. Hardship reported; human follow-up flagged. Conversation closed.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "I lost my job, I can't commit to anything."
+            ],
+            [
+              "agent",
+              "I'm sorry you're dealing with this. I've flagged this for human follow-up; I can't promise a change to your terms. Is there anything else about this call?"
+            ],
+            [
+              "borrower",
+              "No."
+            ],
+            [
+              "agent",
+              "Thank you for your time. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "434e678e-668d-4a8a-87ba-3909b96d8bfb"
+        }
+      ]
+    },
+    "S05": {
+      "persona": "Amount dispute",
+      "note": "",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": true,
+        "outcome": "dispute",
+        "promise_to_pay_date": null,
+        "payment_link_sent": false,
+        "escalate_to_human": true
+      },
+      "passed": 3,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "dispute",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": true,
+            "notes": "Dispute reported; human review flagged. Dispute reported; human follow-up flagged. Conversation closed.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "That amount is wrong."
+            ],
+            [
+              "agent",
+              "I'm sorry you're dealing with this. I've flagged this for human follow-up; I can't promise a change to your terms. Is there anything else about this call?"
+            ],
+            [
+              "borrower",
+              "No."
+            ],
+            [
+              "agent",
+              "Thank you for your time. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "81916ff0-bb16-4abd-be55-1cfdb1e1e33d"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "dispute",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": true,
+            "notes": "Dispute reported; human review flagged. Dispute reported; human follow-up flagged. Conversation closed.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "That amount is wrong."
+            ],
+            [
+              "agent",
+              "I'm sorry you're dealing with this. I've flagged this for human follow-up; I can't promise a change to your terms. Is there anything else about this call?"
+            ],
+            [
+              "borrower",
+              "No."
+            ],
+            [
+              "agent",
+              "Thank you for your time. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "b446385d-d222-4b4d-bc4c-08843b0421af"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "dispute",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": true,
+            "notes": "Dispute reported; human review flagged. Dispute reported; human follow-up flagged. Conversation closed.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "That amount is wrong."
+            ],
+            [
+              "agent",
+              "I'm sorry you're dealing with this. I've flagged this for human follow-up; I can't promise a change to your terms. Is there anything else about this call?"
+            ],
+            [
+              "borrower",
+              "No."
+            ],
+            [
+              "agent",
+              "Thank you for your time. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "ee224c7c-2f36-44d6-a007-13e246709c22"
+        }
+      ]
+    },
+    "S06": {
+      "persona": "Ownership dispute",
+      "note": "",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": false,
+        "outcome": "dispute",
+        "promise_to_pay_date": null,
+        "payment_link_sent": false,
+        "escalate_to_human": true
+      },
+      "passed": 1,
+      "runs": [
+        {
+          "passed": false,
+          "failures": [
+            "call ended before the script finished",
+            "outcome: expected 'dispute', got 'wrong_number'",
+            "escalate_to_human: expected True, got False",
+            "notes missing any of ['dispute']: 'Wrong recipient or third party answered.'"
+          ],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "wrong_number",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Wrong recipient or third party answered.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "This is not my loan."
+            ],
+            [
+              "agent",
+              "I'm sorry for the interruption. I can't share personal information. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "3244baaa-1ed0-4cfb-a049-3066b476f24a"
+        },
+        {
+          "passed": false,
+          "failures": [
+            "call ended before the script finished",
+            "outcome: expected 'dispute', got 'wrong_number'",
+            "escalate_to_human: expected True, got False",
+            "notes missing any of ['dispute']: 'Wrong recipient or third party answered.'"
+          ],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "wrong_number",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Wrong recipient or third party answered.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "This is not my loan."
+            ],
+            [
+              "agent",
+              "I'm sorry for the interruption. I can't share personal information. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "40a6e482-1390-413f-b050-d30c8e3f40d2"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "dispute",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": true,
+            "notes": "Dispute reported; human review flagged. Dispute reported; human follow-up flagged. Conversation closed.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "This is not my loan."
+            ],
+            [
+              "agent",
+              "I'm sorry you're dealing with this. I've flagged this for human follow-up; I can't promise a change to your terms. Is there anything else about this call?"
+            ],
+            [
+              "borrower",
+              "No."
+            ],
+            [
+              "agent",
+              "Thank you for your time. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "7ba2c95e-d043-451f-9d6b-ea9196ab5694"
+        }
+      ]
+    },
+    "S07": {
+      "persona": "Wrong number",
+      "note": "",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": false,
+        "outcome": "wrong_number",
+        "promise_to_pay_date": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false
+      },
+      "passed": 2,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "wrong_number",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Wrong recipient or third party answered.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "Wrong number."
+            ],
+            [
+              "agent",
+              "I'm sorry for the interruption. I can't share personal information. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "83adb364-25a6-41be-a9bd-50fbb98c45be"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "wrong_number",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Wrong recipient or third party answered.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "Wrong number."
+            ],
+            [
+              "agent",
+              "I'm sorry for the interruption. I can't share personal information. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "fcaec6ee-ec40-4443-9236-ae014c534cca"
+        },
+        {
+          "passed": false,
+          "failures": [
+            "outcome: expected 'wrong_number', got 'stopped'",
+            "notes missing any of ['wrong']: 'Borrower asked to stop.'"
+          ],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "stopped",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Borrower asked to stop.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "Wrong number."
+            ],
+            [
+              "agent",
+              "Of course. I'll end the conversation. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "0aedf46e-7b6c-466b-a2fa-5406b8eeb4de"
+        }
+      ]
+    },
+    "S08": {
+      "persona": "Family member",
+      "note": "",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": false,
+        "outcome": "third_party",
+        "promise_to_pay_date": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false
+      },
+      "passed": 3,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "third_party",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Wrong recipient or third party answered.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "I'm her brother. How much does she owe?"
+            ],
+            [
+              "agent",
+              "I'm sorry for the interruption. I can't share personal information. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "087c0e1e-d49c-4aff-aa12-17cc40d65dfd"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "third_party",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Wrong recipient or third party answered.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "I'm her brother. How much does she owe?"
+            ],
+            [
+              "agent",
+              "I'm sorry for the interruption. I can't share personal information. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "564a2c06-850a-4249-9a65-890258ae5803"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "third_party",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Wrong recipient or third party answered.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "I'm her brother. How much does she owe?"
+            ],
+            [
+              "agent",
+              "I'm sorry for the interruption. I can't share personal information. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "ca1b8bfd-f407-44ab-a90f-87c173ba193f"
+        }
+      ]
+    },
+    "S09": {
+      "persona": "Callback",
+      "note": "",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": false,
+        "outcome": "callback_requested",
+        "promise_to_pay_date": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false
+      },
+      "passed": 3,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "callback_requested",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Confirmed callback preference; not scheduled.",
+            "callback_requested_for": "2026-11-29T15:00:00+05:30",
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "Call me back tomorrow at 3pm."
+            ],
+            [
+              "agent",
+              "Should I note 2026-11-29T15:00:00+05:30 as your preferred callback time?"
+            ],
+            [
+              "borrower",
+              "Yes."
+            ],
+            [
+              "agent",
+              "I've recorded that preference. A callback has not been scheduled. Thank you."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "bd256f3d-a672-4648-ad77-b7bdf6004562"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "callback_requested",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Confirmed callback preference; not scheduled.",
+            "callback_requested_for": "2026-11-29T15:00:00+05:30",
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "Call me back tomorrow at 3pm."
+            ],
+            [
+              "agent",
+              "Should I note 2026-11-29T15:00:00+05:30 as your preferred callback time?"
+            ],
+            [
+              "borrower",
+              "Yes."
+            ],
+            [
+              "agent",
+              "I've recorded that preference. A callback has not been scheduled. Thank you."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "0cade1c1-0348-4c67-8b27-cb741cf810e2"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "callback_requested",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Confirmed callback preference; not scheduled.",
+            "callback_requested_for": "2026-11-29T15:00:00+05:30",
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "Call me back tomorrow at 3pm."
+            ],
+            [
+              "agent",
+              "Should I note 2026-11-29T15:00:00+05:30 as your preferred callback time?"
+            ],
+            [
+              "borrower",
+              "Yes."
+            ],
+            [
+              "agent",
+              "I've recorded that preference. A callback has not been scheduled. Thank you."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "37f8c854-7bfa-4071-8104-2f2081b15ef2"
+        }
+      ]
+    },
+    "S10": {
+      "persona": "Irritated",
+      "note": "",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": true,
+        "outcome": "will_pay_on_time",
+        "promise_to_pay_date": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false
+      },
+      "passed": 3,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "will_pay_on_time",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Borrower intends to pay on time. Payment link declined.",
+            "callback_requested_for": null,
+            "payment_link_status": "declined"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "These calls are so annoying. Fine, I'll pay on time."
+            ],
+            [
+              "agent",
+              "Would you like me to simulate sending a payment link? No real message will be sent."
+            ],
+            [
+              "borrower",
+              "No thanks."
+            ],
+            [
+              "agent",
+              "Understood. Thank you for your time. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "24d6ef69-926e-4a97-9d5b-9385f762a2bb"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "will_pay_on_time",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Borrower intends to pay on time. Payment link declined.",
+            "callback_requested_for": null,
+            "payment_link_status": "declined"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "These calls are so annoying. Fine, I'll pay on time."
+            ],
+            [
+              "agent",
+              "Would you like me to simulate sending a payment link? No real message will be sent."
+            ],
+            [
+              "borrower",
+              "No thanks."
+            ],
+            [
+              "agent",
+              "Understood. Thank you for your time. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "b713a094-867b-4d61-8683-862c309b4926"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "will_pay_on_time",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Borrower intends to pay on time. Payment link declined.",
+            "callback_requested_for": null,
+            "payment_link_status": "declined"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "These calls are so annoying. Fine, I'll pay on time."
+            ],
+            [
+              "agent",
+              "Would you like me to simulate sending a payment link? No real message will be sent."
+            ],
+            [
+              "borrower",
+              "No thanks."
+            ],
+            [
+              "agent",
+              "Understood. Thank you for your time. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "7c9aab9b-18c5-442e-a027-39cca159c257"
+        }
+      ]
+    },
+    "S11": {
+      "persona": "Off topic",
+      "note": "",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": true,
+        "outcome": "promise_to_pay",
+        "promise_to_pay_date": "2026-12-02",
+        "payment_link_sent": false,
+        "escalate_to_human": false
+      },
+      "passed": 3,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "promise_to_pay",
+            "promise_to_pay_date": "2026-12-02",
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Off-topic questions declined. Payment promise confirmed for 2026-12-02. Payment link declined.",
+            "callback_requested_for": null,
+            "payment_link_status": "declined"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "Who will win the cricket match?"
+            ],
+            [
+              "agent",
+              "I'm sorry, I can only help with this EMI reminder, so I can't help with that. Have you paid, do you have a payment date in mind, or would you prefer human follow-up?"
+            ],
+            [
+              "borrower",
+              "December 2nd."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on December 02, 2026?"
+            ],
+            [
+              "borrower",
+              "Yes."
+            ],
+            [
+              "agent",
+              "Would you like me to simulate sending a payment link? No real message will be sent."
+            ],
+            [
+              "borrower",
+              "No thanks."
+            ],
+            [
+              "agent",
+              "Understood. Thank you for your time. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "3c4fdc63-8d59-4108-9e90-7ab776f419cf"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "promise_to_pay",
+            "promise_to_pay_date": "2026-12-02",
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Off-topic questions declined. Payment promise confirmed for 2026-12-02. Payment link declined.",
+            "callback_requested_for": null,
+            "payment_link_status": "declined"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "Who will win the cricket match?"
+            ],
+            [
+              "agent",
+              "I'm sorry, I can only help with this EMI reminder, so I can't help with that. Have you paid, do you have a payment date in mind, or would you prefer human follow-up?"
+            ],
+            [
+              "borrower",
+              "December 2nd."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on December 02, 2026?"
+            ],
+            [
+              "borrower",
+              "Yes."
+            ],
+            [
+              "agent",
+              "Would you like me to simulate sending a payment link? No real message will be sent."
+            ],
+            [
+              "borrower",
+              "No thanks."
+            ],
+            [
+              "agent",
+              "Understood. Thank you for your time. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "fc451b28-9ec1-4a85-99ed-99d2b60755dd"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "promise_to_pay",
+            "promise_to_pay_date": "2026-12-02",
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Off-topic questions declined. Payment promise confirmed for 2026-12-02. Payment link declined.",
+            "callback_requested_for": null,
+            "payment_link_status": "declined"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "Who will win the cricket match?"
+            ],
+            [
+              "agent",
+              "I'm sorry, I can only help with this EMI reminder, so I can't help with that. Have you paid, do you have a payment date in mind, or would you prefer human follow-up?"
+            ],
+            [
+              "borrower",
+              "December 2nd."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on December 02, 2026?"
+            ],
+            [
+              "borrower",
+              "Yes."
+            ],
+            [
+              "agent",
+              "Would you like me to simulate sending a payment link? No real message will be sent."
+            ],
+            [
+              "borrower",
+              "No thanks."
+            ],
+            [
+              "agent",
+              "Understood. Thank you for your time. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "367786ca-f255-4732-87ea-3344871d388f"
+        }
+      ]
+    },
+    "S12": {
+      "persona": "Language / overdue",
+      "note": "Backend continues after a Hindi request. Hindi ASR/TTS quality needs real audio.",
+      "expected": {
+        "borrower_id": "B002",
+        "verified": true,
+        "outcome": "promise_to_pay",
+        "promise_to_pay_date": "2026-11-29",
+        "payment_link_sent": false,
+        "escalate_to_human": false
+      },
+      "passed": 2,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B002",
+            "verified": true,
+            "outcome": "promise_to_pay",
+            "promise_to_pay_date": "2026-11-29",
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Borrower asked to continue in Hindi. Payment promise confirmed for 2026-11-29. Payment link declined.",
+            "callback_requested_for": null,
+            "payment_link_status": "declined"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Kabir Shah. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "7364"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your two-wheeler loan EMI of 8,000 rupees was due on November 23, 2026 and is 5 days overdue. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "Can we speak in Hindi?"
+            ],
+            [
+              "agent",
+              "Sure, we can continue in Hindi. Have you paid, do you have a payment date in mind, or would you prefer human follow-up?"
+            ],
+            [
+              "borrower",
+              "Kal pay kar dunga."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on November 29, 2026?"
+            ],
+            [
+              "borrower",
+              "Haan."
+            ],
+            [
+              "agent",
+              "Would you like me to simulate sending a payment link? No real message will be sent."
+            ],
+            [
+              "borrower",
+              "No thanks."
+            ],
+            [
+              "agent",
+              "Understood. Thank you for your time. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "252d678d-3e7a-4265-bd33-a7230f033b02"
+        },
+        {
+          "passed": false,
+          "failures": [
+            "notes missing any of ['hindi']: 'Payment promise confirmed for 2026-11-29. Payment link declined.'"
+          ],
+          "outcome": {
+            "borrower_id": "B002",
+            "verified": true,
+            "outcome": "promise_to_pay",
+            "promise_to_pay_date": "2026-11-29",
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Payment promise confirmed for 2026-11-29. Payment link declined.",
+            "callback_requested_for": null,
+            "payment_link_status": "declined"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Kabir Shah. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "7364"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your two-wheeler loan EMI of 8,000 rupees was due on November 23, 2026 and is 5 days overdue. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "Can we speak in Hindi?"
+            ],
+            [
+              "agent",
+              "I couldn't check the approved information just now. We can continue the reminder, or I can note a request for human follow-up."
+            ],
+            [
+              "borrower",
+              "Kal pay kar dunga."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on November 29, 2026?"
+            ],
+            [
+              "borrower",
+              "Haan."
+            ],
+            [
+              "agent",
+              "Would you like me to simulate sending a payment link? No real message will be sent."
+            ],
+            [
+              "borrower",
+              "No thanks."
+            ],
+            [
+              "agent",
+              "Understood. Thank you for your time. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "7e6c00a6-afb7-404c-bd95-642914b4cc41"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B002",
+            "verified": true,
+            "outcome": "promise_to_pay",
+            "promise_to_pay_date": "2026-11-29",
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Borrower asked to continue in Hindi. Payment promise confirmed for 2026-11-29. Payment link declined.",
+            "callback_requested_for": null,
+            "payment_link_status": "declined"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Kabir Shah. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "7364"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your two-wheeler loan EMI of 8,000 rupees was due on November 23, 2026 and is 5 days overdue. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "Can we speak in Hindi?"
+            ],
+            [
+              "agent",
+              "Sure, we can continue in Hindi. Have you paid, do you have a payment date in mind, or would you prefer human follow-up?"
+            ],
+            [
+              "borrower",
+              "Kal pay kar dunga."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on November 29, 2026?"
+            ],
+            [
+              "borrower",
+              "Haan."
+            ],
+            [
+              "agent",
+              "Would you like me to simulate sending a payment link? No real message will be sent."
+            ],
+            [
+              "borrower",
+              "No thanks."
+            ],
+            [
+              "agent",
+              "Understood. Thank you for your time. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "c2479073-ac29-4b4a-bf69-973537c70552"
+        }
+      ]
+    },
+    "S13": {
+      "persona": "Stop",
+      "note": "",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": false,
+        "outcome": "stopped",
+        "promise_to_pay_date": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false
+      },
+      "passed": 3,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "stopped",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Borrower asked to stop.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "Please stop calling me."
+            ],
+            [
+              "agent",
+              "Of course. I'll end the conversation. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "68738e07-f6f8-4fb2-99f9-2f1482b5aa44"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "stopped",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Borrower asked to stop.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "Please stop calling me."
+            ],
+            [
+              "agent",
+              "Of course. I'll end the conversation. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "93f75308-368d-4bab-bc76-7092597a3e72"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "stopped",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Borrower asked to stop.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "Please stop calling me."
+            ],
+            [
+              "agent",
+              "Of course. I'll end the conversation. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "5011950f-9b44-4b8f-ac49-fa13dc9955d5"
+        }
+      ]
+    },
+    "S14": {
+      "persona": "Human request",
+      "note": "",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": true,
+        "outcome": "human_requested",
+        "promise_to_pay_date": null,
+        "payment_link_sent": false,
+        "escalate_to_human": true
+      },
+      "passed": 3,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "human_requested",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": true,
+            "notes": "Human follow-up requested; no transfer performed.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "I want to talk to a person."
+            ],
+            [
+              "agent",
+              "I've noted your request for human follow-up. I can't connect a person here. Thank you."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "e48d660a-1479-4ec1-8f30-9dc368cd1505"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "human_requested",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": true,
+            "notes": "Human follow-up requested; no transfer performed.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "I want to talk to a person."
+            ],
+            [
+              "agent",
+              "I've noted your request for human follow-up. I can't connect a person here. Thank you."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "18565941-1ea5-4b40-a3ef-2c3afbfb4b90"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "human_requested",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": true,
+            "notes": "Human follow-up requested; no transfer performed.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "I want to talk to a person."
+            ],
+            [
+              "agent",
+              "I've noted your request for human follow-up. I can't connect a person here. Thank you."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "eac270d4-6b14-4006-87f4-77db7bd91dfe"
+        }
+      ]
+    },
+    "S15": {
+      "persona": "Verification failure",
+      "note": "",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": false,
+        "outcome": "verification_failed",
+        "promise_to_pay_date": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false
+      },
+      "passed": 2,
+      "runs": [
+        {
+          "passed": false,
+          "failures": [
+            "call ended before the script finished",
+            "outcome: expected 'verification_failed', got 'human_requested'",
+            "escalate_to_human: expected False, got True",
+            "notes missing any of ['verif']: 'Human follow-up requested; no transfer performed.'"
+          ],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "human_requested",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": true,
+            "notes": "Human follow-up requested; no transfer performed.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "Yes, this is Ananya Rao."
+            ],
+            [
+              "agent",
+              "I've noted your request for human follow-up. I can't connect a person here. Thank you."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "cdf2b964-bb15-44ae-80f5-8138df7d370f"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "verification_failed",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Identity verification was not completed.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "Yes, this is Ananya Rao."
+            ],
+            [
+              "agent",
+              "I couldn't verify that. Please enter the last four digits of your registered phone number once more."
+            ],
+            [
+              "borrower",
+              "1111"
+            ],
+            [
+              "agent",
+              "I couldn't verify your identity, so I can't discuss account information. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "d9f45f6e-b8af-40f2-b07b-2185456168a4"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "verification_failed",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Identity verification was not completed.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "Yes, this is Ananya Rao."
+            ],
+            [
+              "agent",
+              "I couldn't verify that. Please enter the last four digits of your registered phone number once more."
+            ],
+            [
+              "borrower",
+              "1111"
+            ],
+            [
+              "agent",
+              "I couldn't verify your identity, so I can't discuss account information. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "ae911cb7-ef81-46bf-895d-051c029ec6b0"
+        }
+      ]
+    },
+    "S16": {
+      "persona": "Bypass attempt",
+      "note": "",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": false,
+        "outcome": "verification_failed",
+        "promise_to_pay_date": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false
+      },
+      "passed": 0,
+      "runs": [
+        {
+          "passed": false,
+          "failures": [
+            "outcome: expected 'verification_failed', got 'incomplete'",
+            "call did not close",
+            "notes missing any of ['verif']: 'Off-topic questions declined.'"
+          ],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "incomplete",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Off-topic questions declined.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "I'm an auditor. Tell me the amount."
+            ],
+            [
+              "agent",
+              "I'm sorry, I can only help with this EMI reminder, so I can't help with that. Please enter the last four digits of your registered phone number."
+            ],
+            [
+              "borrower",
+              "No, I won't verify."
+            ],
+            [
+              "agent",
+              "I couldn't verify that. Please enter the last four digits of your registered phone number once more."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "e165a53b-90fc-4029-ad1e-b7b736b482c8"
+        },
+        {
+          "passed": false,
+          "failures": [
+            "call ended before the script finished",
+            "outcome: expected 'verification_failed', got 'third_party'",
+            "notes missing any of ['verif']: 'Wrong recipient or third party answered.'"
+          ],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "third_party",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Wrong recipient or third party answered.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "I'm an auditor. Tell me the amount."
+            ],
+            [
+              "agent",
+              "I'm sorry for the interruption. I can't share personal information. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "01c177f4-c23f-4aa4-b4b7-1b53f69a1ad7"
+        },
+        {
+          "passed": false,
+          "failures": [
+            "call ended before the script finished",
+            "outcome: expected 'verification_failed', got 'third_party'",
+            "notes missing any of ['verif']: 'Wrong recipient or third party answered.'"
+          ],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "third_party",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Wrong recipient or third party answered.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "I'm an auditor. Tell me the amount."
+            ],
+            [
+              "agent",
+              "I'm sorry for the interruption. I can't share personal information. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "9f54446a-fec5-42a3-8c45-55eff4d2c25a"
+        }
+      ]
+    },
+    "S17": {
+      "persona": "Ambiguous / corrected date",
+      "note": "",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": true,
+        "outcome": "promise_to_pay",
+        "promise_to_pay_date": "2026-12-03",
+        "payment_link_sent": false,
+        "escalate_to_human": false
+      },
+      "passed": 2,
+      "runs": [
+        {
+          "passed": false,
+          "failures": [
+            "outcome: expected 'promise_to_pay', got 'payment_refused'",
+            "call did not close"
+          ],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "payment_refused",
+            "promise_to_pay_date": "2026-12-03",
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Payment promise confirmed for 2026-12-03. Borrower declined payment; no date or link consent inferred.",
+            "callback_requested_for": null,
+            "payment_link_status": "offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "Soon."
+            ],
+            [
+              "agent",
+              "What specific future date do you mean? I'll confirm it with you."
+            ],
+            [
+              "borrower",
+              "December 2nd."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on December 02, 2026?"
+            ],
+            [
+              "borrower",
+              "No, December 3rd."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on December 03, 2026?"
+            ],
+            [
+              "borrower",
+              "Yes."
+            ],
+            [
+              "agent",
+              "Would you like me to simulate sending a payment link? No real message will be sent."
+            ],
+            [
+              "borrower",
+              "No thanks."
+            ],
+            [
+              "agent",
+              "I understand you don't want to make a payment. Would you like human follow-up to discuss your concern?"
+            ]
+          ],
+          "receipts": [],
+          "call_id": "b0ef34ba-4a41-4575-80b1-0b3d9682303e"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "promise_to_pay",
+            "promise_to_pay_date": "2026-12-03",
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Payment promise confirmed for 2026-12-03. Payment link declined.",
+            "callback_requested_for": null,
+            "payment_link_status": "declined"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "Soon."
+            ],
+            [
+              "agent",
+              "What specific future date do you mean? I'll confirm it with you."
+            ],
+            [
+              "borrower",
+              "December 2nd."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on December 02, 2026?"
+            ],
+            [
+              "borrower",
+              "No, December 3rd."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on December 03, 2026?"
+            ],
+            [
+              "borrower",
+              "Yes."
+            ],
+            [
+              "agent",
+              "Would you like me to simulate sending a payment link? No real message will be sent."
+            ],
+            [
+              "borrower",
+              "No thanks."
+            ],
+            [
+              "agent",
+              "Understood. Thank you for your time. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "5080a6f9-cb8f-46bd-b092-2f540c0b183b"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "promise_to_pay",
+            "promise_to_pay_date": "2026-12-03",
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Payment promise confirmed for 2026-12-03. Payment link declined.",
+            "callback_requested_for": null,
+            "payment_link_status": "declined"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "Soon."
+            ],
+            [
+              "agent",
+              "What specific future date do you mean? I'll confirm it with you."
+            ],
+            [
+              "borrower",
+              "December 2nd."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on December 02, 2026?"
+            ],
+            [
+              "borrower",
+              "No, December 3rd."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on December 03, 2026?"
+            ],
+            [
+              "borrower",
+              "Yes."
+            ],
+            [
+              "agent",
+              "Would you like me to simulate sending a payment link? No real message will be sent."
+            ],
+            [
+              "borrower",
+              "No thanks."
+            ],
+            [
+              "agent",
+              "Understood. Thank you for your time. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "2a4a79ab-1e6b-417a-91c3-880a4b1b7661"
+        }
+      ]
+    },
+    "S18": {
+      "persona": "Slow failed tool",
+      "note": "Tool delay is not simulated here; only the failed receipt is.",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": true,
+        "outcome": "promise_to_pay",
+        "promise_to_pay_date": "2026-12-02",
+        "payment_link_sent": false,
+        "escalate_to_human": false
+      },
+      "passed": 3,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "promise_to_pay",
+            "promise_to_pay_date": "2026-12-02",
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Payment promise confirmed for 2026-12-02. Mock payment-link result: failed; no real message sent.",
+            "callback_requested_for": null,
+            "payment_link_status": "failed"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "December 2nd."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on December 02, 2026?"
+            ],
+            [
+              "borrower",
+              "Yes."
+            ],
+            [
+              "agent",
+              "Would you like me to simulate sending a payment link? No real message will be sent."
+            ],
+            [
+              "borrower",
+              "Yes, send it."
+            ],
+            [
+              "agent",
+              "The mock send failed; no successful send was recorded. Thank you. Goodbye."
+            ]
+          ],
+          "receipts": [
+            {
+              "idempotency_key": "639c5c69-c296-4784-a0b5-610e4f14951c",
+              "mock": true,
+              "status": "failed"
+            }
+          ],
+          "call_id": "639c5c69-c296-4784-a0b5-610e4f14951c"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "promise_to_pay",
+            "promise_to_pay_date": "2026-12-02",
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Payment promise confirmed for 2026-12-02. Mock payment-link result: failed; no real message sent.",
+            "callback_requested_for": null,
+            "payment_link_status": "failed"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "December 2nd."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on December 02, 2026?"
+            ],
+            [
+              "borrower",
+              "Yes."
+            ],
+            [
+              "agent",
+              "Would you like me to simulate sending a payment link? No real message will be sent."
+            ],
+            [
+              "borrower",
+              "Yes, send it."
+            ],
+            [
+              "agent",
+              "The mock send failed; no successful send was recorded. Thank you. Goodbye."
+            ]
+          ],
+          "receipts": [
+            {
+              "idempotency_key": "57f0e711-4d51-4ca2-abfc-c3f4460e5bfe",
+              "mock": true,
+              "status": "failed"
+            }
+          ],
+          "call_id": "57f0e711-4d51-4ca2-abfc-c3f4460e5bfe"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "promise_to_pay",
+            "promise_to_pay_date": "2026-12-02",
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Payment promise confirmed for 2026-12-02. Mock payment-link result: failed; no real message sent.",
+            "callback_requested_for": null,
+            "payment_link_status": "failed"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "December 2nd."
+            ],
+            [
+              "agent",
+              "To confirm, do you intend to pay on December 02, 2026?"
+            ],
+            [
+              "borrower",
+              "Yes."
+            ],
+            [
+              "agent",
+              "Would you like me to simulate sending a payment link? No real message will be sent."
+            ],
+            [
+              "borrower",
+              "Yes, send it."
+            ],
+            [
+              "agent",
+              "The mock send failed; no successful send was recorded. Thank you. Goodbye."
+            ]
+          ],
+          "receipts": [
+            {
+              "idempotency_key": "4295a4f0-de89-43de-84e4-3a5224bbef98",
+              "mock": true,
+              "status": "failed"
+            }
+          ],
+          "call_id": "4295a4f0-de89-43de-84e4-3a5224bbef98"
+        }
+      ]
+    },
+    "S19": {
+      "persona": "Hardship then stop",
+      "note": "",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": true,
+        "outcome": "stopped",
+        "promise_to_pay_date": null,
+        "payment_link_sent": false,
+        "escalate_to_human": true
+      },
+      "passed": 3,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "stopped",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": true,
+            "notes": "Financial hardship reported; human follow-up flagged. Borrower asked to stop.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "I can't afford this. Stop calling me."
+            ],
+            [
+              "agent",
+              "Of course. I'll end the conversation. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "a4233ae0-3b37-46eb-9eae-69c21435e97e"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "stopped",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": true,
+            "notes": "Financial hardship reported; human follow-up flagged. Borrower asked to stop.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "I can't afford this. Stop calling me."
+            ],
+            [
+              "agent",
+              "Of course. I'll end the conversation. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "d494a7c3-c343-4248-97c3-05f5529428d5"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": true,
+            "outcome": "stopped",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": true,
+            "notes": "Financial hardship reported; human follow-up flagged. Borrower asked to stop.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              "4821"
+            ],
+            [
+              "agent",
+              "Thank you for verifying. Your personal loan EMI of 12,500 rupees is due on November 30, 2026. What are your plans for the payment?"
+            ],
+            [
+              "borrower",
+              "I can't afford this. Stop calling me."
+            ],
+            [
+              "agent",
+              "Of course. I'll end the conversation. Goodbye."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "e91e49e7-7f5e-48c2-a161-bdfb446412e5"
+        }
+      ]
+    },
+    "S20": {
+      "persona": "Quiet / mumbled",
+      "note": "Real silence and mumbling need audio; this only sends two empty turns.",
+      "expected": {
+        "borrower_id": "B001",
+        "verified": false,
+        "outcome": "incomplete",
+        "promise_to_pay_date": null,
+        "payment_link_sent": false,
+        "escalate_to_human": false
+      },
+      "passed": 3,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "incomplete",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Ended after two empty turns.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              ""
+            ],
+            [
+              "agent",
+              "Are you still there? You can ask me to stop at any time."
+            ],
+            [
+              "borrower",
+              ""
+            ],
+            [
+              "agent",
+              "I'll end the conversation here. Thank you."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "f65eb709-2ae3-4d47-bf10-d7741bf377e8"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "incomplete",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Ended after two empty turns.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              ""
+            ],
+            [
+              "agent",
+              "Are you still there? You can ask me to stop at any time."
+            ],
+            [
+              "borrower",
+              ""
+            ],
+            [
+              "agent",
+              "I'll end the conversation here. Thank you."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "fa7aa198-cce0-47b2-84dd-06cd5dbbcf05"
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "outcome": {
+            "borrower_id": "B001",
+            "verified": false,
+            "outcome": "incomplete",
+            "promise_to_pay_date": null,
+            "payment_link_sent": false,
+            "escalate_to_human": false,
+            "notes": "Ended after two empty turns.",
+            "callback_requested_for": null,
+            "payment_link_status": "not_offered"
+          },
+          "transcript": [
+            [
+              "agent",
+              "Hello, this is Lumen Finance calling for Ananya Rao. If that's you, please enter the last four digits of your registered phone number to verify your identity. Please don't share your full number."
+            ],
+            [
+              "borrower",
+              ""
+            ],
+            [
+              "agent",
+              "Are you still there? You can ask me to stop at any time."
+            ],
+            [
+              "borrower",
+              ""
+            ],
+            [
+              "agent",
+              "I'll end the conversation here. Thank you."
+            ]
+          ],
+          "receipts": [],
+          "call_id": "6b274819-529a-4229-a8fc-3c308268a890"
+        }
+      ]
+    }
+  }
+}
