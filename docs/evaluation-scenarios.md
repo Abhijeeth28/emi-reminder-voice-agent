@@ -14,6 +14,16 @@ The latter do not complete this 20-case borrower matrix. See
 [voice acceptance](voice-testing.md); live PDF/Pinecone relevance, adaptive
 borrower runs and actual audio results are still outstanding.
 
+## Scripted runner
+
+`python -m evals.run_scenarios` runs S01 to S20, three times each, and writes
+`results.json` and `report.md` under `runs/evals/`. Fixtures are in `evals/scenarios.py`.
+`--mode scripted` (default) replaces the classifier with fixed decisions: it checks
+state, disclosure, conduct regexes, tool claims and the outcome record, not language
+understanding. `--mode llm` sends the borrower lines to the configured provider.
+Neither mode is an adaptive borrower, an LLM tone judge, or audio evidence.
+S12 fails by design until Hindi conversation is implemented.
+
 ## Fixtures and record expectations
 
 Freeze call start at **2026-11-28 10:00 Asia/Kolkata**. Fictional fixture

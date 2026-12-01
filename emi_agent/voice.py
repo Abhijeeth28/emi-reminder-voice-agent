@@ -20,6 +20,7 @@ from .config import ConfigError, LLMSettings, SpeechSettings, number
 from .console_support import audio_levels_provider, legacy_shutdown_guard, stop_session_audio
 from .engine import Call, MockPayments, borrowers
 from .errors import ProviderError
+from .language import HindiTranslator, TTSVoice
 from .llm import LLMClient
 from .observability import configure_logging, event, log_context
 from .provider import create_interpreter, load_env
@@ -33,6 +34,9 @@ def say(session, controller, text, *, reason, **kwargs):
     """Log accepted TTS input, not a claim that audio reached the speaker."""
     with log_context(call_id=controller.call.call_id,
                      verification_secrets=controller.call.verification_secrets):
+        hook = getattr(controller, "voice_hook", None)
+        if hook is not None:
+            hook(controller.language)
         try:
             handle = session.say(text, **kwargs)
         except Exception as error:
@@ -75,6 +79,28 @@ async def finish_closing_speech(handle, timeout=30):
     except Exception as error:
         event("tts", "tts.playout_failed", level=logging.WARNING, reason="closing", error_type=type(error).__name__)
         return False
+
+
+def turn_handling_options():
+    """Decide end of turn from the speech itself, not only a silence timer.
+
+    The SDK's local `v1-mini` audio detector covers Hindi and English. The minimum delay
+    still merges pauses inside one mixed-language sentence. VOICE_TURN_DETECTOR=vad turns
+    the model off. Preemptive generation stays off until turns are stable.
+    """
+    options = {"turn_detection": "vad",
+               "endpointing": {"min_delay": number(os.environ, "VOICE_MIN_ENDPOINTING_SECONDS", 0.5, 0.3, 3.0),
+                               "max_delay": number(os.environ, "VOICE_MAX_ENDPOINTING_SECONDS", 4.0, 1.0, 10.0)},
+               "preemptive_generation": {"enabled": False},
+               "interruption": {"enabled": True, "mode": "vad"}}
+    if os.environ.get("VOICE_TURN_DETECTOR", "model").strip().lower() != "vad":
+        try:
+            from livekit.agents import inference
+            options["turn_detection"] = inference.TurnDetector(version="v1-mini")
+        except Exception as error:  # keep the call working on the silence timer
+            event("voice", "voice.turn_detector_unavailable", level=logging.WARNING,
+                  error_type=type(error).__name__)
+    return options
 
 
 def startup_error(error, phase):
@@ -143,19 +169,33 @@ def build_agent_class(agents):
 
         async def handle_turn(self, new_message):
             text = new_message.text_content or ""
+            # The backend keeps no raw verification value in persistent chat context. Redact every
+            # SDK turn, including fragments that are dropped below.
+            new_message.content = (["[unverified turn redacted]"] if not self.controller.call.result.verified else
+                                   [self.controller.call.safe_input(text)])
             if is_backchannel(text, self.controller.backchannel_phrases):
                 # Filler only: no LLM call, no state change, pending turns keep running.
                 self.controller.events.append({"event": "backchannel_ignored"})
                 event("turn", "turn.backchannel_ignored", characters=len(text))
                 raise agents.StopResponse()
-            # A real utterance supersedes any pending classification.
-            self.controller.interrupt()
-            # The backend keeps no raw verification value in persistent chat context.
-            new_message.content = (["[unverified turn redacted]"] if not self.controller.call.result.verified else
-                                   [self.controller.call.safe_input(text)])
+            if self.controller.is_consumed(text):
+                # The SDK split one utterance into several turns. Its words were already handled.
+                self.controller.events.append({"event": "fragment_already_handled"})
+                event("turn", "turn.fragment_already_handled", characters=len(text))
+                raise agents.StopResponse()
+            text = await self.controller.gather(text)
+            try:
+                await self.process_gathered(text)
+            finally:
+                self.controller.end_processing()
+            raise agents.StopResponse()
+
+        async def process_gathered(self, text):
+            self.controller.begin_turn()
+
             async def delayed_notice():
                 await asyncio.sleep(1.5)
-                say(self.session, self.controller, "One moment while I check that.",
+                say(self.session, self.controller, self.controller.next_filler(),
                     reason="slow_response_notice", add_to_chat_ctx=False)
 
             notice = asyncio.create_task(delayed_notice())
@@ -168,11 +208,12 @@ def build_agent_class(agents):
             if reply:
                 handle = say(self.session, self.controller, reply, reason="reply",
                              allow_interruptions=True, add_to_chat_ctx=False)
+            self.controller.end_processing()
             if self.controller.done:
                 drained = await finish_closing_speech(handle) if reply else True
                 self.session.shutdown(drain=drained)
-            # All responses are backend-controlled. Do not run SDK default LLM generation.
-            raise agents.StopResponse()
+            # All responses are backend-controlled. The caller raises StopResponse so the SDK
+            # does not run its default LLM generation.
 
     return ReminderAgent
 
@@ -192,10 +233,18 @@ async def run_session(ctx, agents, silero):
     payment_mode = os.environ.get("VOICE_PAYMENT_MODE", "success")
     if payment_mode not in ("success", "failure", "timeout"):
         raise ConfigError("VOICE_PAYMENT_MODE must be success, failure, or timeout.")
+    asr_settings, tts_settings = SpeechSettings.from_env("ASR"), SpeechSettings.from_env("TTS")
+    # Hindi turns need ASR that can hear Hindi and a TTS voice we can switch per utterance.
+    hindi_enabled = (os.environ.get("VOICE_HINDI", "true").strip().lower() != "false"
+                     and asr_settings.language.split("-")[0].lower() in ("multi", "hi")
+                     and tts_settings.provider == "azure")
     call = Call(data[borrower_id] if borrower_id is not None else None,
                 create_interpreter(settings), datetime.now(ZoneInfo("Asia/Kolkata")),
-                MockPayments(payment_mode), knowledge=call_knowledge(settings), borrower_records=data)
+                MockPayments(payment_mode), knowledge=call_knowledge(settings), borrower_records=data,
+                languages=("english", "hindi") if hindi_enabled else ("english",))
     controller = VoiceController(call)
+    controller.gather_quiet = number(os.environ, "VOICE_GATHER_QUIET_SECONDS", 0.7, 0.0, 10.0)
+    controller.gather_max = number(os.environ, "VOICE_GATHER_MAX_SECONDS", 8.0, 1.0, 30.0)
     controller.backchannel_phrases = frozenset(
         " ".join(item.lower().split()) for item in os.environ.get("VOICE_BACKCHANNEL_WORDS", "").split(",")
         if item.strip())
@@ -204,7 +253,7 @@ async def run_session(ctx, agents, silero):
               llm_fallback=(settings.fallback.provider + "/" + settings.fallback.model) if settings.fallback else "disabled",
               llm_fallback_after_seconds=settings.fallback_after if settings.fallback else None,
               borrower_mode=borrower_mode, borrower_id=borrower_id, borrower_dataset="emi_agent/data/borrowers.json",
-              asr=SpeechSettings.from_env("ASR").public(), tts=SpeechSettings.from_env("TTS").public(),
+              asr=asr_settings.public(), tts=tts_settings.public(), hindi_enabled=hindi_enabled,
               knowledge_enabled=call.knowledge is not None)
     resources = []
     tasks = []
@@ -242,17 +291,26 @@ async def run_session(ctx, agents, silero):
     ctx.add_shutdown_callback(cleanup)
     phase = "ASR initialization"
     try:
-        asr = speech_providers.create_asr(SpeechSettings.from_env("ASR"))
+        asr = speech_providers.create_asr(asr_settings)
         resources.append(asr)
         phase = "TTS initialization"
-        tts = speech_providers.create_tts(SpeechSettings.from_env("TTS"))
+        tts = speech_providers.create_tts(tts_settings)
         resources.append(tts)
+        if hindi_enabled:
+            switcher = TTSVoice(tts, tts_settings.provider, (tts_settings.voice, tts_settings.language),
+                                (os.environ.get("TTS_HINDI_VOICE", "hi-IN-SwaraNeural").strip(),
+                                 os.environ.get("TTS_HINDI_LANGUAGE", "hi-IN").strip()))
+            if switcher.available:
+                controller.translator = HindiTranslator(LLMClient(settings))
+                controller.voice_hook = switcher.set
+            else:
+                event("voice", "voice.hindi_unavailable", level=logging.WARNING, reason="tts_not_switchable")
         phase = "VAD model loading"
         vad = silero.VAD.load()
         resources.append(vad)
         phase = "LiveKit session construction"
         session = agents.AgentSession(stt=asr, tts=tts, vad=vad, llm=None,
-            turn_handling={"turn_detection": "vad", "interruption": {"enabled": True, "mode": "vad"}},
+            turn_handling=turn_handling_options(),
             user_away_timeout=None)
         last_activity = time.monotonic()
         if os.environ.get("VOICE_WIDGET", "false").strip().lower() == "true":
@@ -282,6 +340,8 @@ async def run_session(ctx, agents, silero):
                       characters=len(transcription.transcript), language=transcription.language)
                 event("asr", "asr.text", level=logging.DEBUG, content=transcription.transcript,
                       final=transcription.is_final)
+                if transcription.is_final:
+                    controller.note_final(transcription.transcript, transcription.language)
 
         @session.on("user_state_changed")
         def user_state(event):
@@ -289,8 +349,8 @@ async def run_session(ctx, agents, silero):
             last_activity = time.monotonic()
             if widget is not None:
                 widget.update(user=event.new_state)
+            controller.note_user_state(event.new_state)
             if event.new_state == "speaking":
-                # Pending turns are cancelled when a non-filler transcript arrives.
                 if session.agent_state == "speaking":
                     controller.events.append({"event": "user_speech_over_agent_output"})
 

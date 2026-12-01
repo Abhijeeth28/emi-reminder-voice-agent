@@ -68,7 +68,8 @@ class ConversationTests(unittest.TestCase):
                     self.assertEqual(call.result.escalate_to_human, escalate)
                     self.assertNotIn(call.call_id, ids)
                     ids.add(call.call_id)
-                    self.assertNotIn("4821", json.dumps(call.record()))
+                    # The random call ID can contain "4821" by chance, so leave it out of the search.
+                    self.assertNotIn("4821", json.dumps({k: v for k, v in call.record().items() if k != "call_id"}))
         self.assertEqual(len(ids), 42)
 
     def test_unverified_model_intent_cannot_send_or_disclose(self):

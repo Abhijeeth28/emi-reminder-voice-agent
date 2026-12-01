@@ -12,7 +12,7 @@ from uuid import uuid4
 
 from .provider import Decision, ProviderError, is_payment_refusal
 from .observability import event, trace_turn
-from .identity import redact_speech, verification_digits
+from .identity import digit_fragment, redact_speech, verification_digits
 
 
 def borrowers():
@@ -50,7 +50,8 @@ class MockPayments:
 
 
 class Call:
-    def __init__(self, borrower, interpreter, now, payments=None, knowledge=None, borrower_records=None):
+    def __init__(self, borrower, interpreter, now, payments=None, knowledge=None, borrower_records=None,
+                 languages=("english",)):
         if now.tzinfo is None:
             raise ValueError("Call clock must include a timezone.")
         self.borrower = borrower
@@ -71,6 +72,11 @@ class Call:
         self.pending_callback = None
         self.events = []
         self.knowledge = knowledge
+        self.last_reply = None
+        self.digit_buffer = ""  # digits heard so far when the ASR splits a number into pieces
+        self.languages = tuple(languages)
+        self.language_request = None  # "hi" or "en": the borrower asked for it, for this reply only
+        self.hindi_turns = 0
 
     @property
     def opening(self):
@@ -104,7 +110,35 @@ class Call:
                 (self.borrower["loan_type"], format(self.borrower["emi_amount"], ","), status))
 
     def note(self, text):
+        if text in self.result.notes:
+            return
         self.result.notes = (self.result.notes + " " + text).strip()
+
+    REPEAT_PHRASES = frozenset((
+        "repeat", "repeat that", "repeat it", "please repeat", "can you repeat", "can you repeat that",
+        "could you repeat", "could you repeat that", "say that again", "say it again", "can you say that again",
+        "could you say that again", "come again", "pardon", "pardon me", "sorry", "what", "what was that",
+        "what did you say", "once more", "one more time", "say again", "i didn't catch that",
+        "i did not catch that", "i couldn't hear you", "can you say it again",
+        "phir se boliye", "fir se boliye", "dobara boliye", "phir se bolo", "dobara bolo", "kya kaha",
+        "फिर से बोलिए", "दोबारा बोलिए", "फिर से बोलो", "क्या कहा", "क्या"))
+
+    def is_repeat_request(self, text):
+        words = " ".join(re.sub(r"[^\w\s']", " ", text.lower()).split())
+        return words in self.REPEAT_PHRASES or bool(re.fullmatch(r"(?:please )?repeat(?: that| it| the question)?(?: please)?", words))
+
+    def record_turn_language(self, language):
+        """Called by the voice layer with the language the ASR heard for this turn."""
+        if language == "hi":
+            self.hindi_turns += 1
+            if self.hindi_turns == 1:
+                self.note("Borrower spoke Hindi.")
+
+    def remember(self, reply):
+        """Keep the last spoken reply so a repeat request can replay it."""
+        if reply:
+            self.last_reply = reply
+        return reply
 
     def close(self, outcome, note, message):
         self.result.outcome = outcome
@@ -125,12 +159,17 @@ class Call:
         if self.done:
             return "This conversation has ended."
         if not text.strip():
+            self.digit_buffer = ""
             self.empty_turns += 1
             if self.empty_turns >= 2:
                 return self.close(self.result.outcome, "Ended after two empty turns.",
                                   "I'll end the conversation here. Thank you.")
             return "Are you still there? You can ask me to stop at any time."
         self.empty_turns = 0
+        if self.is_repeat_request(text):
+            # A repeat is not an off-topic question: replay the last prompt, no state change.
+            event("call", "call.repeat", stage=self.stage)
+            return "Sure. " + (self.last_reply or self.opening)
         if text.strip().lower() in ("/stop", "stop", "stop calling", "end the call"):
             return self.close("stopped", "Borrower asked to stop.", "Of course. I'll end the conversation. Goodbye.")
         if self.result.verified and is_payment_refusal(text):
@@ -142,6 +181,18 @@ class Call:
                     "Yes, I'm here. " + ("How can I help with this reminder?" if self.result.verified else
                                          "Please enter the last four digits of your registered phone number."))
         if self.stage in ("lookup", "verify"):
+            fragment = digit_fragment(text)
+            if fragment:
+                combined = self.digit_buffer + fragment
+                if len(combined) < 4:
+                    # Part of a number: wait for the rest instead of counting a failed attempt.
+                    self.digit_buffer = combined
+                    event("call", "verification.partial_digits", digits=len(combined))
+                    return ""
+                self.digit_buffer = ""
+                text = combined
+            else:
+                self.digit_buffer = ""
             digits = verification_digits(text)
             if re.fullmatch(r"[0-9]{4}", digits):
                 if self.stage == "lookup":
@@ -170,18 +221,21 @@ class Call:
     def step(self, text):
         reply = self.local_step(text)
         if reply is not None:
-            return reply
+            return self.remember_unless_repeat(text, reply)
         try:
             decision = self.interpreter.interpret(self.safe_input(text), self.context())
         except ProviderError:
-            return self.provider_failed()
+            return self.remember(self.provider_failed())
         if self.should_search_knowledge(decision):
             try:
                 result = self.knowledge.answer(self.safe_input(text), brief=True)
-                return self.knowledge_reply(result)
+                return self.remember(self.knowledge_reply(result))
             except (ProviderError, ValueError, OSError):
-                return self.knowledge_failed()
-        return self.apply(decision)
+                return self.remember(self.knowledge_failed())
+        return self.remember(self.apply(decision))
+
+    def remember_unless_repeat(self, text, reply):
+        return reply if self.is_repeat_request(text) else self.remember(reply)
 
     def should_search_knowledge(self, decision):
         allowed = (decision.intent == "knowledge" and not decision.hardship and not decision.dispute
@@ -271,8 +325,14 @@ class Call:
             return self.close("payment_refused", "Human follow-up declined after payment refusal.",
                               "Understood. I won't press you. Thank you for your time. Goodbye.")
         if intent == "language":
-            if (d.language or "").lower() == "english":
+            requested = (d.language or "").lower()
+            if requested == "english":
+                self.language_request = "en"
                 return "We can continue in English. " + (self.opening if not self.result.verified else "How can I help with the reminder?")
+            if requested == "hindi" and "hindi" in self.languages:
+                self.language_request = "hi"
+                self.note("Borrower asked to continue in Hindi.")
+                return "Sure, we can continue in Hindi. " + self.STAGE_PROMPTS.get(self.stage, "How can I help with the reminder?")
             self.result.escalate_to_human = True
             return self.close("language_unsupported", "Requested language unavailable in Phase 1; follow-up flagged.",
                               "This prototype supports English only. I've noted a request for language assistance. Thank you.")

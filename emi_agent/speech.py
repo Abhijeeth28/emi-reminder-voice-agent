@@ -5,6 +5,7 @@ The caller owns streams and aclose().
 Optional speech packages are never imported by the terminal conversation path.
 """
 
+import os
 from importlib import import_module
 import threading
 from typing import TYPE_CHECKING, Dict, Protocol
@@ -40,8 +41,13 @@ class DeepgramAdapter:
 
     def create_asr(self, settings):
         self.validate(settings)
+        options = {}
+        if settings.language.lower() == "multi":
+            # Deepgram suggests 100 ms for code-switching, but that splits one mixed-language
+            # sentence into several final transcripts. 300 ms is the default here.
+            options["endpointing_ms"] = int(os.environ.get("ASR_ENDPOINTING_MS", "300"))
         return plugin("deepgram").STT(api_key=settings.api_key, model=settings.model,
-                                      language=settings.language, sample_rate=settings.sample_rate)
+                                      language=settings.language, sample_rate=settings.sample_rate, **options)
 
     def create_tts(self, settings):
         self.validate(settings)

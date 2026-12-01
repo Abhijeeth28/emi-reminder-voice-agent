@@ -353,3 +353,46 @@ spoken "mhmm" can still cut off the reply; the agent then waits for the next
 input. LiveKit's `adaptive` backchannel mode needs LiveKit Cloud inference
 credentials and word-aligned STT, so it is not enabled here. Tested with unit
 tests only, not with real audio.
+
+## Hindi and per-turn language
+
+`ASR_LANGUAGE=multi` makes Deepgram Nova-3 transcribe English and Hindi, with 100 ms
+endpointing as Deepgram recommends for code-switching. Each final transcript carries the
+detected language. If any final transcript in a turn is Hindi, that turn's reply is
+rendered in Hindi and spoken with `TTS_HINDI_VOICE` (default `hi-IN-SwaraNeural`, Azure
+only). The next turn follows its own language. A spoken request such as "Hindi mein baat
+karo" makes that one reply Hindi.
+
+The backend still writes every reply in English. A separate LLM call translates only that
+approved reply. The translation is rejected, and the reply is spoken in English, if a
+number changes, the text is not Devanagari, or the call takes over 8 seconds. Hindi digit
+words and Devanagari numerals are accepted for the four-digit verification. Set
+`VOICE_HINDI=false` to return to English only.
+
+Evidence limit: the code is covered by mocked tests (turn language, fallback, number guard,
+voice switch). Deepgram Hindi recognition, Azure Hindi voice quality, the detected-language
+label on short or mixed utterances and the spoken digit check are not yet tested with real audio.
+
+### Mixed Hindi/English speech split into several turns
+
+Observed Dec 1: with 100 ms Deepgram endpointing, one sentence became three final
+transcripts, each handled as its own turn. The first fragment was classified alone, a later
+one was ignored because the call had already closed. Defaults are now `ASR_ENDPOINTING_MS=300`
+and `VOICE_MIN_ENDPOINTING_SECONDS=1.0`. Digits split across transcripts ("four eight" then
+"two one") are joined before verification. Not yet re-tested with real speech.
+
+End of turn now also uses the LiveKit SDK's local `v1-mini` turn detector, which lists Hindi and
+English (no new package; weights ship with `livekit-local-inference`). Endpointing is 1.0 s minimum
+and 4.0 s maximum, and preemptive generation is off. Set `VOICE_TURN_DETECTOR=vad` to compare with
+the silence timer alone. Only construction was checked, not behavior on real speech.
+
+### Transcript gathering
+
+Final transcripts are collected, not handled one by one. A turn is processed once the caller has
+been quiet for `VOICE_GATHER_QUIET_SECONDS` (default 2.0 s) after the last transcript or speech,
+or `VOICE_GATHER_MAX_SECONDS` (8.0 s from the first transcript) has passed, whichever is first.
+All transcripts are joined into one text for one classification. A transcript that arrives while
+the reply is being prepared is dropped and never sent to the LLM (`turn.late_transcript_ignored`).
+The SDK's own later turns for already-joined fragments are skipped
+(`turn.fragment_already_handled`). Cost: about 2 s of added delay on every turn. Not yet tested
+with real speech.

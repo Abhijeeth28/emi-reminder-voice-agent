@@ -117,6 +117,8 @@ class ResponsesInterpreter:
             "resolve relative dates with call_time; ambiguous dates remain null. "
             "callback_at is an ISO timestamp with timezone only when a specific time is "
             "stated; otherwise null. language is an explicitly requested language or null. "
+            "The message may be in English, Hindi (Devanagari) or romanized Hinglish; classify by meaning, "
+            "for example haan/ji/theek hai = yes, nahi = no, kal = tomorrow, paisa nahi hai = hardship. "
             "Do not infer missing facts. Current trusted context: " + json.dumps(context)
         )
         value = self.client.complete(

@@ -1,3 +1,4 @@
+import asyncio
 import unittest
 from datetime import datetime
 from types import SimpleNamespace
@@ -49,15 +50,92 @@ class BackchannelTurns(unittest.IsolatedAsyncioTestCase):
         controller.respond.assert_not_called()
         self.assertIn({"event": "backchannel_ignored"}, controller.events)
 
-    async def test_real_utterance_cancels_pending_and_responds(self):
+    async def test_real_utterance_is_handled_once_without_cancelling(self):
         agent, controller = self.agent()
         controller.respond = AsyncMock(return_value="")
-        calls = []
-        controller.interrupt = lambda: calls.append(1)
+        controller.interrupt = lambda: self.fail("a gathered turn is never cancelled by a new transcript")
         with self.assertRaises(StopResponse):
             await agent.handle_turn(SimpleNamespace(text_content="Yes.", content=["Yes."]))
-        self.assertEqual(calls, [1])
         controller.respond.assert_awaited_once()
+        self.assertFalse(controller.processing)
+
+
+class GatheredTurns(unittest.IsolatedAsyncioTestCase):
+    def agent(self, quiet=0.2, cap=2.0):
+        agents = SimpleNamespace(Agent=type("Agent", (), {"__init__": lambda self, **kw: None}),
+                                 StopResponse=StopResponse)
+        controller = VoiceController(Call(borrowers()["B001"], OfflineInterpreter(), NOW))
+        controller.gather_quiet, controller.gather_max = quiet, cap
+        controller.respond = AsyncMock(return_value="")
+        agent = build_agent_class(agents)(controller)
+        agent.session = SimpleNamespace(say=lambda *a, **k: None)
+        return agent, controller
+
+    @staticmethod
+    def message(text):
+        return SimpleNamespace(text_content=text, content=[text])
+
+    async def test_fragments_are_clubbed_into_one_turn_and_later_ones_dropped(self):
+        agent, controller = self.agent()
+        controller.note_final("Madam,", "en")
+        controller.note_final("मैं रम्या का माँ हूं.", "hi")
+        with self.assertRaises(StopResponse):
+            await agent.handle_turn(self.message("Madam,"))
+        controller.respond.assert_awaited_once_with("Madam, मैं रम्या का माँ हूं.")
+        # The SDK later delivers the second fragment as its own turn: already handled.
+        with self.assertRaises(StopResponse):
+            await agent.handle_turn(self.message("मैं रम्या का माँ हूं."))
+        controller.respond.assert_awaited_once()
+        self.assertIn({"event": "fragment_already_handled"}, controller.events)
+
+    async def test_a_transcript_inside_the_quiet_window_extends_it(self):
+        agent, controller = self.agent(quiet=0.3)
+        controller.note_final("I cannot pay", "en")
+
+        async def later():
+            await asyncio.sleep(0.2)
+            controller.note_final("the EMI this month", "en")
+        task = asyncio.create_task(later())
+        with self.assertRaises(StopResponse):
+            await agent.handle_turn(self.message("I cannot pay"))
+        await task
+        controller.respond.assert_awaited_once_with("I cannot pay the EMI this month")
+
+    async def test_transcript_after_processing_starts_is_ignored_not_sent_to_llm(self):
+        agent, controller = self.agent(quiet=0.0)
+
+        async def slow_respond(text):
+            controller.note_final("late words", "en")   # arrives while the LLM is working
+            return ""
+        controller.respond = AsyncMock(side_effect=slow_respond)
+        controller.note_final("first part", "en")
+        with self.assertRaises(StopResponse):
+            await agent.handle_turn(self.message("first part"))
+        self.assertEqual(controller.respond.await_count, 1)
+        self.assertIn({"event": "late_transcript_ignored"}, controller.events)
+        with self.assertRaises(StopResponse):
+            await agent.handle_turn(self.message("late words"))
+        self.assertEqual(controller.respond.await_count, 1)
+
+    async def test_hard_cap_stops_a_caller_who_never_pauses(self):
+        agent, controller = self.agent(quiet=5.0, cap=0.3)
+        controller.note_final("talking", "en")
+        controller.user_speaking = True
+        started = asyncio.get_running_loop().time()
+        with self.assertRaises(StopResponse):
+            await agent.handle_turn(self.message("talking"))
+        self.assertLess(asyncio.get_running_loop().time() - started, 1.0)
+        controller.respond.assert_awaited_once()
+
+    async def test_new_speech_after_the_reply_is_a_new_turn(self):
+        agent, controller = self.agent(quiet=0.0)
+        controller.note_final("first", "en")
+        with self.assertRaises(StopResponse):
+            await agent.handle_turn(self.message("first"))
+        controller.note_final("second answer", "en")
+        with self.assertRaises(StopResponse):
+            await agent.handle_turn(self.message("second answer"))
+        self.assertEqual(controller.respond.await_count, 2)
 
 
 if __name__ == "__main__":

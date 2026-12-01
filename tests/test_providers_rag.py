@@ -236,6 +236,10 @@ class RetrievalTests(unittest.TestCase):
             client.complete.return_value = value
             with self.assertRaises(ProviderError):
                 DocumentQA(store, client).answer("question")
+        client.complete.side_effect = [{"answer": "Missing inline", "citations": ["S1"]},
+                                       {"answer": "Fixed [S1]", "citations": ["S1"]}]
+        self.assertEqual(DocumentQA(store, client).answer("question")["answer"], "Fixed [S1]")
+        client.complete.side_effect = None
         client.complete.return_value = {"answer": "Unsupported invented response", "citations": []}
         self.assertNotIn("invented", DocumentQA(store, client).answer("question")["answer"])
 
